@@ -88,6 +88,11 @@
   <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\CADShark.CADSync.UI\CADShark.CADSync.UI.csproj">
+      <Project>{415784f1-1267-46e8-b359-0746e0b38484}</Project>
+      <Name>CADShark.CADSync.UI</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
