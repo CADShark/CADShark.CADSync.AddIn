@@ -4,10 +4,17 @@ namespace CADShark.CADSync;
 
 public class CommandDefinition
 {
-    public string Title { get; set; } = string.Empty;
-    public string Tooltip { get; set; } = string.Empty;
-    public string Callback { get; set; } = string.Empty;
-    public string IconPath { get; set; } = string.Empty;
-    public swCommandTabButtonTextDisplay_e TextDisplay { get; set; } =
-        swCommandTabButtonTextDisplay_e.swCommandTabButton_TextBelow;
+    public string Name { get; set; } = "";
+    public int Position { get; set; } = -1;
+    public string HintString { get; set; } = "";
+    public string ToolTip { get; set; } = "";
+    public int ImageListIndex { get; set; } = -1;
+    public string CallbackFunction { get; set; } = "";
+    public string EnableMethod { get; set; } = "";
+    public int ComandId { get; set; }
+    public int MenuTbOption { get; set; } = 
+    (int) swCommandItemType_e.swMenuItem |
+    (int) swCommandItemType_e.swToolbarItem;
+
+    public swCommandTabButtonTextDisplay_e TextDisplay { get; set; }
 }

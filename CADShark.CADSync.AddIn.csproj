@@ -78,11 +78,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AppBootstrapper.cs" />
-    <Compile Include="CommandDefinition.cs" />
-    <Compile Include="CommandGroupDefinition.cs" />
-    <Compile Include="CommandManagerBuilder.cs" />
-    <Compile Include="CommandTabDefinition.cs" />
     <Compile Include="CADSyncAddIn.cs" />
+    <Compile Include="CommandDefinition.cs" />
+    <Compile Include="CommandIds.cs" />
+    <Compile Include="CommandTabDefinition.cs" />
+    <Compile Include="CommandManagerBuilder.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
