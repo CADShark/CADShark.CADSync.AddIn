@@ -1,6 +1,4 @@
-﻿using CADShark.CADSync.Application.Templates;
-using CADShark.CADSync.Application.UI;
-using CADShark.CADSync.UI;
+﻿using CADShark.CADSync.Application.UI;
 using Microsoft.Extensions.DependencyInjection;
 using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;
@@ -18,6 +16,12 @@ public class CadSyncAddIn : ISwAddin
 {
     private const string Title = "CADSync";
     private const string Description = "Description";
+    private const string StructureTree = @"D:\Projects\CADShark.CADSync.AddIn\Browser.png";
+    private const string DocumentCardIcon = @"D:\Projects\CADShark.CADSync.AddIn\DocCard.png";
+    private const string DrawingDocumentCardIcon = @"D:\Projects\CADShark.CADSync.AddIn\Browser.png";
+    private const string FormatIcon = @"D:\Projects\CADShark.CADSync.AddIn\Format.png";
+    private const string RoughnessIcon = @"D:\Projects\CADShark.CADSync.AddIn\Browser.png";
+    private const string UnspecifiedRoughnessIcon = @"D:\Projects\CADShark.CADSync.AddIn\Browser.png";
 
 
     private SldWorks _swApp;
@@ -106,17 +110,26 @@ public class CadSyncAddIn : ISwAddin
                 ToolTip = "Менеджер складання",
                 Hint = "Менеджер складання",
                 DocumentTypes ={ (int)swDocumentTypes_e.swDocASSEMBLY},
+                Icons = new CommandGroupIcons
+                {
+                    Toolbar20 =
+                        @"D:\Projects\CADShark.CADSync.AddIn\Icons\part_toolbar20.png",
 
+                    Toolbar32 =
+                        @"D:\Projects\CADShark.CADSync.AddIn\Icons\part_toolbar32.png"
+                },
                 Commands =
                 {
                     new CommandDefinition
                     {
-                        Name = "Дерево структури",
+                        Name = "Показати дерево структури",
                         Position = 0,
                         HintString = "Дерево структури",
                         ToolTip = "Дерево структури",
+
+                        ImageListIndex = 0,
                         CallbackFunction = nameof(OnStructureTreeClicked),
-                        ComandId = CommandIds.AssemblyManager.StructureTree,
+                        CommandId = CommandIds.AssemblyManager.StructureTree,
                         TextDisplay = swCommandTabButtonTextDisplay_e.swCommandTabButton_TextHorizontal
                     },
                     new CommandDefinition
@@ -125,8 +138,9 @@ public class CadSyncAddIn : ISwAddin
                         Position = 1,
                         HintString = "Карточка документа",
                         ToolTip = "Карточка документа",
+                        ImageListIndex = 1,
                         CallbackFunction = nameof(OnDocumentCardClicked),
-                        ComandId = CommandIds.AssemblyManager.DocumentCard,
+                        CommandId = CommandIds.AssemblyManager.DocumentCard,
                         TextDisplay = swCommandTabButtonTextDisplay_e.swCommandTabButton_TextHorizontal
                     }
                 }
@@ -139,18 +153,25 @@ public class CadSyncAddIn : ISwAddin
                 ToolTip = "Менеджер деталі",
                 Hint = "Менеджер деталі",
                 DocumentTypes = {(int)swDocumentTypes_e.swDocPART},
+                Icons = new CommandGroupIcons
+                {
+                    Toolbar20 =
+                        @"D:\Part.png",
 
+                    Toolbar32 =
+                        @"D:\Part.png"
+                },
                 Commands =
                 {
                     new CommandDefinition
                     {
-                        Name = "Дерево структури",
+                        Name = "Показати дерево структури",
                         Position = 0,
-                        HintString = "Дерево структури",
-                        ToolTip = "Дерево структури",
+                        HintString = "Показати Дерево структури",
+                        ToolTip = "Показати Дерево структури",
+                        ImageListIndex = 0,
                         CallbackFunction = nameof(OnStructureTreeClicked),
-                        ComandId = CommandIds.PartManager.StructureTree,
-                        MenuTbOption = (int)swCommandItemType_e.swMenuItem,
+                        CommandId = CommandIds.PartManager.StructureTree,
                         TextDisplay = swCommandTabButtonTextDisplay_e.swCommandTabButton_TextHorizontal
                     },
                     new CommandDefinition
@@ -159,9 +180,9 @@ public class CadSyncAddIn : ISwAddin
                         Position = 1,
                         HintString = "Карточка документа",
                         ToolTip = "Карточка документа",
+                        ImageListIndex = 1,
                         CallbackFunction = nameof(OnDocumentCardClicked),
-                        ComandId = CommandIds.PartManager.DocumentCard,
-                        MenuTbOption = (int)swCommandItemType_e.swMenuItem,
+                        CommandId = CommandIds.PartManager.DocumentCard,
                         TextDisplay = swCommandTabButtonTextDisplay_e.swCommandTabButton_TextHorizontal
                     }
                 }
@@ -174,7 +195,14 @@ public class CadSyncAddIn : ISwAddin
                 ToolTip = "Оформлення",
                 Hint = "Оформлення",
                 DocumentTypes = {(int)swDocumentTypes_e.swDocDRAWING},
+                                Icons = new CommandGroupIcons
+                {
+                    Toolbar20 =
+                        @"D:\Drawing.png",
 
+                    Toolbar32 =
+                        @"D:\Drawing.png"
+                },
                 Commands =
                 {
                     new CommandDefinition
@@ -183,8 +211,9 @@ public class CadSyncAddIn : ISwAddin
                         Position = 0,
                         HintString = "Формат",
                         ToolTip = "Формат",
+                        ImageListIndex = 0,
                         CallbackFunction = nameof(OnFormatClicked),
-                        ComandId = CommandIds.DrawingManager.Format,
+                        CommandId = CommandIds.DrawingManager.Format,
                         TextDisplay = swCommandTabButtonTextDisplay_e.swCommandTabButton_TextHorizontal
                     },
                     new CommandDefinition
@@ -193,28 +222,42 @@ public class CadSyncAddIn : ISwAddin
                         Position = 1,
                         HintString = "Карточка документа",
                         ToolTip = "Карточка документа",
+                        ImageListIndex = 1,
                         CallbackFunction = nameof(OnDocumentCardClicked),
-                        ComandId = CommandIds.DrawingManager.DocumentCard,
+                        CommandId = CommandIds.DrawingManager.DocumentCard,
+                        TextDisplay = swCommandTabButtonTextDisplay_e.swCommandTabButton_TextHorizontal
+                    },
+                    new CommandDefinition
+                    {
+                        Name = "Технічні вимоги",
+                        Position = 2,
+                        HintString = "Технічні вимоги",
+                        ToolTip = "Технічні вимоги",
+                        ImageListIndex = 2,
+                        CallbackFunction = nameof(OnRoughnessClicked),
+                        CommandId = CommandIds.DrawingManager.Roughness,
                         TextDisplay = swCommandTabButtonTextDisplay_e.swCommandTabButton_TextHorizontal
                     },
                     new CommandDefinition
                     {
                         Name = "Шорсткість",
-                        Position = 2,
+                        Position = 3,
                         HintString = "Шорсткість",
                         ToolTip = "Шорсткість",
+                        ImageListIndex = 3,
                         CallbackFunction = nameof(OnRoughnessClicked),
-                        ComandId = CommandIds.DrawingManager.Roughness,
+                        CommandId = CommandIds.DrawingManager.Roughness,
                         TextDisplay = swCommandTabButtonTextDisplay_e.swCommandTabButton_TextHorizontal
                     },
                     new CommandDefinition
                     {
                         Name = "Шорсткість невказаних",
-                        Position = 3,
+                        Position = 4,
                         HintString = "Шорсткість невказаних",
                         ToolTip = "Шорсткість невказаних",
+                        ImageListIndex = 4,
                         CallbackFunction = nameof(OnUnspecifiedRoughnessClicked),
-                        ComandId = CommandIds.DrawingManager.UnspecifiedRoughness,
+                        CommandId = CommandIds.DrawingManager.UnspecifiedRoughness,
                         TextDisplay = swCommandTabButtonTextDisplay_e.swCommandTabButton_TextHorizontal
                     }
                 }
@@ -225,24 +268,17 @@ public class CadSyncAddIn : ISwAddin
     // Callback methods
     public void OnStructureTreeClicked()
     {
-        var form = new StructureTreeForm(_swApp);
-        form.ShowDialog();
         _formLauncher.ShowStructureTree();
     }
 
     public void OnDocumentCardClicked()
     {
-        var swModelDoc = (ModelDoc2)_swApp.ActiveDoc;
-        var form = new DocPropForm(swModelDoc);
-        form.ShowDialog();
-        //_formLauncher.ShowDocProp();
+        _formLauncher.ShowDocProp();
     }
 
     public void OnFormatClicked()
     {
-        var form = new FormSheetParam(
-            _provider.GetRequiredService<CreateDwgTemplateService>());
-        form.ShowDialog();
+        _formLauncher.ShowSheetParam();
     }
 
     // Drawing
@@ -253,7 +289,6 @@ public class CadSyncAddIn : ISwAddin
 
     public void OnUnspecifiedRoughnessClicked()
     {
-        var form = new FormUnspecifiedRoughness();
-        form.ShowDialog();
+        _formLauncher.ShowUnspecifiedRoughness();
     }
 }

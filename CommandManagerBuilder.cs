@@ -1,7 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using SolidWorks.Interop.sldworks;
+using System.Collections.Generic;
 using System.Linq;
-using SolidWorks.Interop.sldworks;
-using SolidWorks.Interop.swconst;
+using System.Windows.Forms;
 
 namespace CADShark.CADSync;
 
@@ -28,11 +28,7 @@ public class CommandManagerBuilder(ISldWorks app, int addId)
         var box = tab.AddCommandTabBox();
 
 
-        var group = CreateGroup(cmdMgr, tabDef);
-
-        var cmdIds = tabDef.Commands
-            .Select((_, i) => group.CommandID[i])
-            .ToArray();
+        var cmdIds = CreateGroup(cmdMgr, tabDef);
 
         var textTypes = tabDef.Commands
             .Select(c => (int)c.TextDisplay)
@@ -41,7 +37,9 @@ public class CommandManagerBuilder(ISldWorks app, int addId)
         box.AddCommands(cmdIds, textTypes);
     }
 
-    private ICommandGroup CreateGroup(ICommandManager cmdMgr, CommandTabDefinition groupDef)
+    private int[] CreateGroup(
+        ICommandManager cmdMgr,
+        CommandTabDefinition groupDef)
     {
         var errors = 0;
 
@@ -54,23 +52,35 @@ public class CommandManagerBuilder(ISldWorks app, int addId)
             groupDef.IgnorePrevious,
             ref errors);
 
-        var index = 0;
+        // Bitmap strips
+        group.IconList = new[]
+        {
+            groupDef.Icons.Toolbar20
+        };
+
+        group.MainIconList = new[]
+        {
+            string.IsNullOrWhiteSpace(groupDef.Icons.Toolbar32)
+                ? groupDef.Icons.Toolbar20
+                : groupDef.Icons.Toolbar32
+        };
+
+        var commandIndexes = new List<int>();
 
         foreach (var cmd in groupDef.Commands)
         {
-            group.AddCommandItem2(
+            var commandIndex = group.AddCommandItem2(
                 cmd.Name,
                 cmd.Position,
                 cmd.HintString,
                 cmd.ToolTip,
-                index,
+                cmd.ImageListIndex,
                 cmd.CallbackFunction,
                 cmd.EnableMethod,
-                cmd.ComandId,
-                (int)swCommandItemType_e.swMenuItem |
-                (int)swCommandItemType_e.swToolbarItem);
+                cmd.CommandId,
+                cmd.MenuTbOption);
 
-            index++;
+            commandIndexes.Add(commandIndex);
         }
 
         group.HasToolbar = true;
@@ -78,6 +88,8 @@ public class CommandManagerBuilder(ISldWorks app, int addId)
 
         group.Activate();
 
-        return group;
+        return commandIndexes
+            .Select(index => group.CommandID[index])
+            .ToArray();
     }
 }
