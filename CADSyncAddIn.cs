@@ -16,12 +16,6 @@ public class CadSyncAddIn : ISwAddin
 {
     private const string Title = "CADSync";
     private const string Description = "Description";
-    private const string StructureTree = @"D:\Projects\CADShark.CADSync.AddIn\Browser.png";
-    private const string DocumentCardIcon = @"D:\Projects\CADShark.CADSync.AddIn\DocCard.png";
-    private const string DrawingDocumentCardIcon = @"D:\Projects\CADShark.CADSync.AddIn\Browser.png";
-    private const string FormatIcon = @"D:\Projects\CADShark.CADSync.AddIn\Format.png";
-    private const string RoughnessIcon = @"D:\Projects\CADShark.CADSync.AddIn\Browser.png";
-    private const string UnspecifiedRoughnessIcon = @"D:\Projects\CADShark.CADSync.AddIn\Browser.png";
 
 
     private SldWorks _swApp;
@@ -112,21 +106,17 @@ public class CadSyncAddIn : ISwAddin
                 DocumentTypes ={ (int)swDocumentTypes_e.swDocASSEMBLY},
                 Icons = new CommandGroupIcons
                 {
-                    Toolbar20 =
-                        @"D:\Projects\CADShark.CADSync.AddIn\Icons\part_toolbar20.png",
-
-                    Toolbar32 =
-                        @"D:\Projects\CADShark.CADSync.AddIn\Icons\part_toolbar32.png"
+                    Toolbar20 = IconPaths.Get("Part.png"),
+                    Toolbar32 = IconPaths.Get("Part.png"),
                 },
                 Commands =
                 {
                     new CommandDefinition
                     {
-                        Name = "Показати дерево структури",
+                        Name = "Дерево структури",
                         Position = 0,
-                        HintString = "Дерево структури",
-                        ToolTip = "Дерево структури",
-
+                        HintString = "Показати дерево структури",
+                        ToolTip = "Показати дерево структури",
                         ImageListIndex = 0,
                         CallbackFunction = nameof(OnStructureTreeClicked),
                         CommandId = CommandIds.AssemblyManager.StructureTree,
@@ -155,17 +145,14 @@ public class CadSyncAddIn : ISwAddin
                 DocumentTypes = {(int)swDocumentTypes_e.swDocPART},
                 Icons = new CommandGroupIcons
                 {
-                    Toolbar20 =
-                        @"D:\Part.png",
-
-                    Toolbar32 =
-                        @"D:\Part.png"
+                    Toolbar20 = IconPaths.Get("Part.png"),
+                    Toolbar32 = IconPaths.Get("Part.png"),
                 },
                 Commands =
                 {
                     new CommandDefinition
                     {
-                        Name = "Показати дерево структури",
+                        Name = "Дерево структури",
                         Position = 0,
                         HintString = "Показати Дерево структури",
                         ToolTip = "Показати Дерево структури",
@@ -197,11 +184,8 @@ public class CadSyncAddIn : ISwAddin
                 DocumentTypes = {(int)swDocumentTypes_e.swDocDRAWING},
                                 Icons = new CommandGroupIcons
                 {
-                    Toolbar20 =
-                        @"D:\Drawing.png",
-
-                    Toolbar32 =
-                        @"D:\Drawing.png"
+                    Toolbar20 = IconPaths.Get("Drawing.png"),
+                    Toolbar32 = IconPaths.Get("Drawing.png"),
                 },
                 Commands =
                 {

@@ -20,7 +20,7 @@ public static class AppBootstrapper
         var services = new ServiceCollection();
 
         // Infrastructure
-        services.AddSingleton<SolidWorksApplication>(_ => new SolidWorksApplication(swApp));
+        //services.AddSingleton<SolidWorksApplication>(_ => new SolidWorksApplication(swApp));
         services.AddSingleton<ISolidWorksApp>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<ISolidWorksDocumentContext>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<IStructureTreeProvider>(provider => provider.GetRequiredService<SolidWorksApplication>());
@@ -29,6 +29,7 @@ public static class AppBootstrapper
 
         services.AddSingleton<IFormFactory, FormFactory>();
         services.AddSingleton<ISetParamFormFactory, SetParamFormFactory>();
+        services.AddSingleton<ILinkToMaterialFormFactory, LinkToMaterialFormFactory>();
         services.AddSingleton<FormLauncher>();
 
         // Business
