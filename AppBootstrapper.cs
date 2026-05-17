@@ -1,7 +1,7 @@
-﻿using CADShark.CADSync.Application.Templates;
-using CADShark.CADSync.Application.Attributes;
+﻿using CADShark.CADSync.Application.Attributes;
 using CADShark.CADSync.Application.DocumentProperties;
 using CADShark.CADSync.Application.StructureTree;
+using CADShark.CADSync.Application.Templates;
 using CADShark.CADSync.Application.UI;
 using CADShark.CADSync.Domain;
 using CADShark.CADSync.Domain.Interfaces;
@@ -20,7 +20,7 @@ public static class AppBootstrapper
         var services = new ServiceCollection();
 
         // Infrastructure
-        //services.AddSingleton<SolidWorksApplication>(_ => new SolidWorksApplication(swApp));
+        services.AddSingleton<SolidWorksApplication>(_ => new SolidWorksApplication(swApp));
         services.AddSingleton<ISolidWorksApp>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<ISolidWorksDocumentContext>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<IStructureTreeProvider>(provider => provider.GetRequiredService<SolidWorksApplication>());
