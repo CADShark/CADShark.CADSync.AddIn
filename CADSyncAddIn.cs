@@ -252,27 +252,42 @@ public class CadSyncAddIn : ISwAddin
     // Callback methods
     public void OnStructureTreeClicked()
     {
-        _formLauncher.ShowStructureTree();
+        ExecuteCommand(() => _formLauncher.ShowStructureTree());
     }
 
     public void OnDocumentCardClicked()
     {
-        _formLauncher.ShowDocProp();
+        ExecuteCommand(() => _formLauncher.ShowDocProp());
     }
 
     public void OnFormatClicked()
     {
-        _formLauncher.ShowSheetParam();
+        ExecuteCommand(() => _formLauncher.ShowSheetParam());
     }
 
     // Drawing
     public void OnRoughnessClicked()
     {
-        _formLauncher.ShowRoughness();
+        ExecuteCommand(() => _formLauncher.ShowRoughness());
     }
 
     public void OnUnspecifiedRoughnessClicked()
     {
-        _formLauncher.ShowUnspecifiedRoughness();
+        ExecuteCommand(() => _formLauncher.ShowUnspecifiedRoughness());
+    }
+
+    private void ExecuteCommand(Action command)
+    {
+        try
+        {
+            if (_formLauncher == null)
+                throw new InvalidOperationException("Form launcher is not initialized.");
+
+            command();
+        }
+        catch (Exception ex)
+        {
+            _swApp?.SendMsgToUser("CADSync command failed:\n" + ex.Message);
+        }
     }
 }
