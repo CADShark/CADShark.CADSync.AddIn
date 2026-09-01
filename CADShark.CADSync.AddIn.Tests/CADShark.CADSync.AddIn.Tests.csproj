@@ -90,6 +90,13 @@
     <Compile Include="Stubs\FormLauncher.cs" />
   </ItemGroup>
 
+  <!-- Link the A4 property-access seam source from the shared CADShark.Common.Solidworks
+       assembly so its pure managed result-code interpreter is covered by the existing
+       (buildable) test project without creating a new project. -->
+  <ItemGroup>
+    <Compile Include="..\..\CADShark.Common.Solidworks\Core\PropertyMapping.cs" Link="A4\PropertyMapping.cs" />
+  </ItemGroup>
+
   <ItemGroup>
     <Compile Include="CommandConfigurationTests.cs" />
     <Compile Include="CommandCallbackTests.cs" />
@@ -99,6 +106,7 @@
     <Compile Include="SolidWorksEventLifecycleTests.cs" />
     <Compile Include="AddInRuntimeEventLifecycleTests.cs" />
     <Compile Include="ApplicationEventSubscriberRollbackTests.cs" />
+    <Compile Include="A4\PropertyMappingTests.cs" />
     <Compile Include="TestDoubles\Fakes.cs" />
   </ItemGroup>
 
