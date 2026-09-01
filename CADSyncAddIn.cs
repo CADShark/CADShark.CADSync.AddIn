@@ -1,5 +1,4 @@
-﻿using CADShark.CADSync.Application.UI;
-using Microsoft.Extensions.DependencyInjection;
+﻿using CADShark.CADSync.Runtime;
 using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swpublished;
 using System;
@@ -15,62 +14,81 @@ public class CadSyncAddIn : ISwAddin
     private const string Title = "CADSync";
     private const string Description = "Description";
 
+    private readonly IAddInRuntimeFactory _runtimeFactory;
 
     private SldWorks _swApp;
-    private CommandManager _cmdMgr;
     private int _cookie;
+    private IAddInRuntime _runtime;
 
-    private ServiceProvider _provider;
-    private FormLauncher _formLauncher;
+    public CadSyncAddIn()
+        : this(new AddInRuntimeFactory())
+    {
+    }
+
+    internal CadSyncAddIn(IAddInRuntimeFactory runtimeFactory)
+    {
+        _runtimeFactory = runtimeFactory ?? throw new ArgumentNullException(nameof(runtimeFactory));
+    }
 
     public bool ConnectToSW(object thisSw, int cookie)
     {
+        IAddInRuntime candidate = null;
+
         try
         {
+            if (_runtime != null)
+            {
+                TryNotifyUser("Add-in is already connected.");
+                return false;
+            }
+
             _swApp = (SldWorks)thisSw;
             _swApp.SetAddinCallbackInfo(0, this, cookie);
             _cookie = cookie;
-            _cmdMgr = _swApp.GetCommandManager(_cookie);
-            _provider = AppBootstrapper.Build(_swApp);
-            _formLauncher = _provider.GetRequiredService<FormLauncher>();
 
-            var builder = new CommandManagerBuilder(_swApp, _cookie);
+            candidate = _runtimeFactory.Create(_swApp, _cookie);
+            candidate.Start();
 
-            builder.Build(CommandUiDefinitionFactory.Create());
-
+            _runtime = candidate;
             return true;
         }
         catch (Exception ex)
         {
-            _swApp?.SendMsgToUser("Add-in failed to load:\n" + ex.Message);
+            candidate?.Dispose();
+            candidate = null;
+            _runtime = null;
+            _swApp = null;
+            _cookie = 0;
+
+            TryNotifyUser("Add-in failed to load:\n" + ex.Message);
             return false;
         }
     }
 
     public bool DisconnectFromSW()
     {
-        try
+        var runtime = _runtime;
+        _runtime = null;
+
+        if (runtime != null)
         {
-            if (_cmdMgr != null)
-                foreach (var commandGroupId in CommandIds.CommandGroupIds)
-                    _cmdMgr.RemoveCommandGroup2(commandGroupId, true);
+            try
+            {
+                runtime.Dispose();
+            }
+            catch (Exception ex)
+            {
+                _swApp = null;
+                _cookie = 0;
 
-            _provider?.Dispose();
-            _provider = null;
-            _formLauncher = null;
-            _cmdMgr = null;
-            _swApp = null;
-
-            GC.Collect();
-            GC.WaitForPendingFinalizers();
-
-            return true;
+                TryNotifyUser("Add-in failed to unload:\n" + ex.Message);
+                return false;
+            }
         }
-        catch (Exception ex)
-        {
-            _swApp?.SendMsgToUser("Add-in failed to unload:\n" + ex.Message);
-            return false;
-        }
+
+        _swApp = null;
+        _cookie = 0;
+        return true;
     }
 
     [ComRegisterFunction]
@@ -91,45 +109,54 @@ public class CadSyncAddIn : ISwAddin
         Microsoft.Win32.Registry.LocalMachine.DeleteSubKey(keyPath, false);
     }
 
-    // Callback methods
     public void OnStructureTreeClicked()
     {
-        ExecuteCommand(() => _formLauncher.ShowStructureTree());
+        ExecuteCommand(AddInCommand.StructureTree);
     }
 
     public void OnDocumentCardClicked()
     {
-        ExecuteCommand(() => _formLauncher.ShowDocProp());
+        ExecuteCommand(AddInCommand.DocumentCard);
     }
 
     public void OnFormatClicked()
     {
-        ExecuteCommand(() => _formLauncher.ShowSheetParam());
+        ExecuteCommand(AddInCommand.Format);
     }
 
-    // Drawing
     public void OnRoughnessClicked()
     {
-        ExecuteCommand(() => _formLauncher.ShowRoughness());
+        ExecuteCommand(AddInCommand.Roughness);
     }
 
     public void OnUnspecifiedRoughnessClicked()
     {
-        ExecuteCommand(() => _formLauncher.ShowUnspecifiedRoughness());
+        ExecuteCommand(AddInCommand.UnspecifiedRoughness);
     }
 
-    private void ExecuteCommand(Action command)
+    private void ExecuteCommand(AddInCommand command)
     {
         try
         {
-            if (_formLauncher == null)
-                throw new InvalidOperationException("Form launcher is not initialized.");
+            if (_runtime == null)
+                throw new InvalidOperationException("Add-in runtime is not initialized.");
 
-            command();
+            _runtime.Execute(command);
         }
         catch (Exception ex)
         {
-            _swApp?.SendMsgToUser("CADSync command failed:\n" + ex.Message);
+            TryNotifyUser("CADSync command failed:\n" + ex.Message);
+        }
+    }
+
+    private void TryNotifyUser(string message)
+    {
+        try
+        {
+            _swApp?.SendMsgToUser(message);
+        }
+        catch
+        {
         }
     }
 }

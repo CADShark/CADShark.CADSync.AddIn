@@ -1,0 +1,33 @@
+using CADShark.CADSync.Application.UI;
+using Microsoft.Extensions.DependencyInjection;
+using SolidWorks.Interop.sldworks;
+
+namespace CADShark.CADSync.Runtime;
+
+internal class AddInRuntimeFactory : IAddInRuntimeFactory
+{
+    public IAddInRuntime Create(SldWorks app, int cookie)
+    {
+        ServiceProvider provider = null;
+
+        try
+        {
+            provider = AppBootstrapper.Build(app);
+            var launcher = provider.GetRequiredService<FormLauncher>();
+            var commandManager = app.GetCommandManager(cookie);
+
+            var lifecycle = new CommandLifecycle(
+                new CommandRegistrar(new CommandManagerBuilder(app, cookie)),
+                new CommandGroupRemover(commandManager));
+
+            var dispatcher = new FormLauncherDispatcher(launcher);
+
+            return new AddInRuntime(provider, lifecycle, dispatcher);
+        }
+        catch
+        {
+            provider?.Dispose();
+            throw;
+        }
+    }
+}

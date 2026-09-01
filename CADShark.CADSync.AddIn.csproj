@@ -64,6 +64,19 @@
     <Compile Include="CommandUiDefinitionFactory.cs" />
     <Compile Include="IconPaths.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Runtime\AddInCommand.cs" />
+    <Compile Include="Runtime\AddInRuntime.cs" />
+    <Compile Include="Runtime\AddInRuntimeFactory.cs" />
+    <Compile Include="Runtime\CommandGroupRemover.cs" />
+    <Compile Include="Runtime\CommandLifecycle.cs" />
+    <Compile Include="Runtime\FormLauncherDispatcher.cs" />
+    <Compile Include="Runtime\IAddInCommandDispatcher.cs" />
+    <Compile Include="Runtime\IAddInRuntime.cs" />
+    <Compile Include="Runtime\IAddInRuntimeFactory.cs" />
+    <Compile Include="Runtime\ICommandGroupRemover.cs" />
+    <Compile Include="Runtime\ICommandLifecycle.cs" />
+    <Compile Include="Runtime\ICommandRegistrar.cs" />
+    <Compile Include="Runtime\CommandRegistrar.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.DependencyInjection">
