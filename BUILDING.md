@@ -10,9 +10,9 @@ checkout layout explicit and prevents silent build failures.
 `CADShark.CADSync.AddIn.csproj` references three SOLIDWORKS interop assemblies by
 relative path under the `References` folder **sibling to this repository**:
 
-- `..\References\SolidWorks.Interop.sldworks.dll`
-- `..\References\SolidWorks.Interop.swconst.dll`
-- `..\References\SolidWorks.Interop.swpublished.dll`
+- `..\References\2025\SolidWorks.Interop.sldworks.dll`
+- `..\References\2025\SolidWorks.Interop.swconst.dll`
+- `..\References\2025\SolidWorks.Interop.swpublished.dll`
 
 These files are **not** stored in the repository (proprietary SOLIDWORKS SDK
 binaries are intentionally not committed) and, by default, the `..\References`
