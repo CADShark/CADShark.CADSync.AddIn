@@ -18,6 +18,7 @@ internal sealed class RecordingCommandDispatcher : IAddInCommandDispatcher
 internal sealed class FakeCommandLifecycle : ICommandLifecycle
 {
     public Action RegisterCallback { get; set; }
+    public Action DisposeCallback { get; set; }
 
     public int RegisterCount { get; private set; }
     public int DisposeCount { get; private set; }
@@ -28,7 +29,11 @@ internal sealed class FakeCommandLifecycle : ICommandLifecycle
         RegisterCallback?.Invoke();
     }
 
-    public void Dispose() => DisposeCount++;
+    public void Dispose()
+    {
+        DisposeCount++;
+        DisposeCallback?.Invoke();
+    }
 }
 
 internal sealed class FakeCommandGroupRemover : ICommandGroupRemover
@@ -137,5 +142,115 @@ internal sealed class FakeHostFactory : IAddInHostFactory
         int cookie)
     {
         return _app;
+    }
+}
+
+internal sealed class FakeEventLifecycle : ISolidWorksEventLifecycle
+{
+    public Action OnAttach { get; set; }
+    public Action OnDispose { get; set; }
+
+    public int AttachCount { get; private set; }
+    public int DisposeCount { get; private set; }
+
+    public void Attach()
+    {
+        AttachCount++;
+        OnAttach?.Invoke();
+    }
+
+    public void Dispose()
+    {
+        DisposeCount++;
+        OnDispose?.Invoke();
+    }
+}
+
+internal sealed class FakeApplicationEventSubscriber : IApplicationEventSubscriber
+{
+    public Func<object> ActiveDocumentProvider { get; set; }
+    public Func<string, object> OpenDocumentProvider { get; set; }
+    public Action OnSubscribe { get; set; }
+    public Action OnUnsubscribe { get; set; }
+
+    public int SubscribeCount { get; private set; }
+    public int UnsubscribeCount { get; private set; }
+
+    public void Subscribe(IApplicationEventSink sink)
+    {
+        SubscribeCount++;
+        OnSubscribe?.Invoke();
+    }
+
+    public void Unsubscribe()
+    {
+        UnsubscribeCount++;
+        OnUnsubscribe?.Invoke();
+    }
+
+    public object GetActiveDocument()
+    {
+        return ActiveDocumentProvider?.Invoke();
+    }
+
+    public object GetOpenDocument(string fileName)
+    {
+        return OpenDocumentProvider?.Invoke(fileName);
+    }
+}
+
+internal sealed class FakeDocumentSubscription : IDocumentSubscription
+{
+    private readonly Action _onAttach;
+    private readonly Action _onDispose;
+
+    public FakeDocumentSubscription(object document, Action onAttach = null, Action onDispose = null)
+    {
+        Document = document;
+        _onAttach = onAttach;
+        _onDispose = onDispose;
+    }
+
+    public int AttachCount { get; private set; }
+    public int DisposeCount { get; private set; }
+
+    public object Document { get; }
+
+    public void Attach()
+    {
+        AttachCount++;
+        _onAttach?.Invoke();
+    }
+
+    public void Dispose()
+    {
+        DisposeCount++;
+        _onDispose?.Invoke();
+    }
+}
+
+internal sealed class FakeDocumentSubscriptionProvider : IDocumentSubscriptionProvider
+{
+    public Func<object, IDocumentSubscription> Factory { get; set; }
+
+    public List<object> CreatedDocuments { get; } = new List<object>();
+
+    public IDocumentSubscription TryCreate(object document, IDocumentEventSink sink)
+    {
+        CreatedDocuments.Add(document);
+        if (Factory != null)
+            return Factory(document);
+
+        return new FakeDocumentSubscription(document);
+    }
+}
+
+internal sealed class RecordingEventSink : ISolidWorksDocumentEventSink
+{
+    public List<SolidWorksDocumentEvent> Events { get; } = new List<SolidWorksDocumentEvent>();
+
+    public void Handle(SolidWorksDocumentEvent documentEvent)
+    {
+        Events.Add(documentEvent);
     }
 }

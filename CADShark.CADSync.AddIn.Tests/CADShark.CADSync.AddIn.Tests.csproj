@@ -62,6 +62,19 @@
     <Compile Include="..\Runtime\ICommandLifecycle.cs" Link="Production\Runtime\ICommandLifecycle.cs" />
     <Compile Include="..\Runtime\ICommandRegistrar.cs" Link="Production\Runtime\ICommandRegistrar.cs" />
     <Compile Include="..\Runtime\CommandRegistrar.cs" Link="Production\Runtime\CommandRegistrar.cs" />
+    <Compile Include="..\Runtime\IApplicationEventSink.cs" Link="Production\Runtime\IApplicationEventSink.cs" />
+    <Compile Include="..\Runtime\IApplicationEventSubscriber.cs" Link="Production\Runtime\IApplicationEventSubscriber.cs" />
+    <Compile Include="..\Runtime\IDocumentEventSink.cs" Link="Production\Runtime\IDocumentEventSink.cs" />
+    <Compile Include="..\Runtime\IDocumentSubscription.cs" Link="Production\Runtime\IDocumentSubscription.cs" />
+    <Compile Include="..\Runtime\IDocumentSubscriptionProvider.cs" Link="Production\Runtime\IDocumentSubscriptionProvider.cs" />
+    <Compile Include="..\Runtime\ISolidWorksDocumentEventSink.cs" Link="Production\Runtime\ISolidWorksDocumentEventSink.cs" />
+    <Compile Include="..\Runtime\ISolidWorksEventLifecycle.cs" Link="Production\Runtime\ISolidWorksEventLifecycle.cs" />
+    <Compile Include="..\Runtime\SolidWorksApplicationEventSubscriber.cs" Link="Production\Runtime\SolidWorksApplicationEventSubscriber.cs" />
+    <Compile Include="..\Runtime\SolidWorksDocumentEvent.cs" Link="Production\Runtime\SolidWorksDocumentEvent.cs" />
+    <Compile Include="..\Runtime\SolidWorksDocumentEventKind.cs" Link="Production\Runtime\SolidWorksDocumentEventKind.cs" />
+    <Compile Include="..\Runtime\SolidWorksDocumentEventSubscription.cs" Link="Production\Runtime\SolidWorksDocumentEventSubscription.cs" />
+    <Compile Include="..\Runtime\SolidWorksDocumentSubscriptionProvider.cs" Link="Production\Runtime\SolidWorksDocumentSubscriptionProvider.cs" />
+    <Compile Include="..\Runtime\SolidWorksEventLifecycle.cs" Link="Production\Runtime\SolidWorksEventLifecycle.cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -79,6 +92,8 @@
     <Compile Include="AddInRuntimeTests.cs" />
     <Compile Include="CommandLifecycleTests.cs" />
     <Compile Include="CadSyncAddInFailureTests.cs" />
+    <Compile Include="SolidWorksEventLifecycleTests.cs" />
+    <Compile Include="AddInRuntimeEventLifecycleTests.cs" />
     <Compile Include="TestDoubles\Fakes.cs" />
   </ItemGroup>
 

@@ -26,7 +26,7 @@ public class AddInRuntimeTests
         var lifecycle = new FakeCommandLifecycle();
         var dispatcher = new RecordingCommandDispatcher();
 
-        using (var runtime = new AddInRuntime(provider, lifecycle, dispatcher))
+        using (var runtime = new AddInRuntime(provider, lifecycle, new FakeEventLifecycle(), dispatcher))
         {
             runtime.Start();
 
@@ -52,7 +52,7 @@ public class AddInRuntimeTests
             RegisterCallback = () => throw new InvalidOperationException("registration failed")
         };
 
-        var runtime = new AddInRuntime(provider, lifecycle, new RecordingCommandDispatcher());
+        var runtime = new AddInRuntime(provider, lifecycle, new FakeEventLifecycle(), new RecordingCommandDispatcher());
 
         Assert.ThrowsException<InvalidOperationException>(() => runtime.Start());
         Assert.ThrowsException<InvalidOperationException>(() => runtime.Execute(AddInCommand.Format));
@@ -73,7 +73,7 @@ public class AddInRuntimeTests
             RegisterCallback = () => throw new InvalidOperationException("registration failed")
         };
 
-        var runtime = new AddInRuntime(provider, lifecycle, new RecordingCommandDispatcher());
+        var runtime = new AddInRuntime(provider, lifecycle, new FakeEventLifecycle(), new RecordingCommandDispatcher());
 
         Assert.ThrowsException<InvalidOperationException>(() => runtime.Start());
         runtime.Dispose();
@@ -89,7 +89,7 @@ public class AddInRuntimeTests
         var tracked = new TrackingDisposable();
         var provider = BuildProvider(tracked);
 
-        var runtime = new AddInRuntime(provider, new FakeCommandLifecycle(), new RecordingCommandDispatcher());
+        var runtime = new AddInRuntime(provider, new FakeCommandLifecycle(), new FakeEventLifecycle(), new RecordingCommandDispatcher());
         runtime.Start();
         runtime.Dispose();
 
@@ -104,7 +104,7 @@ public class AddInRuntimeTests
         var provider = BuildProvider(tracked);
         var lifecycle = new FakeCommandLifecycle();
 
-        var runtime = new AddInRuntime(provider, lifecycle, new RecordingCommandDispatcher());
+        var runtime = new AddInRuntime(provider, lifecycle, new FakeEventLifecycle(), new RecordingCommandDispatcher());
         runtime.Start();
         runtime.Dispose();
         runtime.Dispose();
@@ -120,9 +120,10 @@ public class AddInRuntimeTests
         var lifecycle = new FakeCommandLifecycle();
         var dispatcher = new RecordingCommandDispatcher();
 
-        using var runtime = new AddInRuntime(
+        var runtime = new AddInRuntime(
             BuildProvider(new TrackingDisposable()),
             lifecycle,
+            new FakeEventLifecycle(),
             dispatcher);
 
         runtime.Start();
@@ -152,6 +153,7 @@ public class AddInRuntimeTests
         var runtime = new AddInRuntime(
             BuildProvider(new TrackingDisposable()),
             new FakeCommandLifecycle(),
+            new FakeEventLifecycle(),
             new RecordingCommandDispatcher());
 
         runtime.Start();
