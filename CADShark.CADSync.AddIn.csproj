@@ -79,6 +79,19 @@
     <Compile Include="Runtime\ICommandLifecycle.cs" />
     <Compile Include="Runtime\ICommandRegistrar.cs" />
     <Compile Include="Runtime\CommandRegistrar.cs" />
+    <Compile Include="Runtime\IApplicationEventSink.cs" />
+    <Compile Include="Runtime\IApplicationEventSubscriber.cs" />
+    <Compile Include="Runtime\IDocumentEventSink.cs" />
+    <Compile Include="Runtime\IDocumentSubscription.cs" />
+    <Compile Include="Runtime\IDocumentSubscriptionProvider.cs" />
+    <Compile Include="Runtime\ISolidWorksDocumentEventSink.cs" />
+    <Compile Include="Runtime\ISolidWorksEventLifecycle.cs" />
+    <Compile Include="Runtime\SolidWorksApplicationEventSubscriber.cs" />
+    <Compile Include="Runtime\SolidWorksDocumentEvent.cs" />
+    <Compile Include="Runtime\SolidWorksDocumentEventKind.cs" />
+    <Compile Include="Runtime\SolidWorksDocumentEventSubscription.cs" />
+    <Compile Include="Runtime\SolidWorksDocumentSubscriptionProvider.cs" />
+    <Compile Include="Runtime\SolidWorksEventLifecycle.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.DependencyInjection">

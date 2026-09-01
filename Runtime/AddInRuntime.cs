@@ -11,16 +11,19 @@ internal class AddInRuntime : IAddInRuntime
 
     private readonly ServiceProvider _provider;
     private readonly ICommandLifecycle _commandLifecycle;
+    private readonly ISolidWorksEventLifecycle _eventLifecycle;
     private readonly IAddInCommandDispatcher _dispatcher;
     private int _state;
 
     internal AddInRuntime(
         ServiceProvider provider,
         ICommandLifecycle commandLifecycle,
+        ISolidWorksEventLifecycle eventLifecycle,
         IAddInCommandDispatcher dispatcher)
     {
         _provider = provider ?? throw new ArgumentNullException(nameof(provider));
         _commandLifecycle = commandLifecycle ?? throw new ArgumentNullException(nameof(commandLifecycle));
+        _eventLifecycle = eventLifecycle ?? throw new ArgumentNullException(nameof(eventLifecycle));
         _dispatcher = dispatcher ?? throw new ArgumentNullException(nameof(dispatcher));
     }
 
@@ -31,6 +34,7 @@ internal class AddInRuntime : IAddInRuntime
             return;
 
         _commandLifecycle.Register();
+        _eventLifecycle.Attach();
         _state = StateStarted;
     }
 
@@ -69,14 +73,37 @@ internal class AddInRuntime : IAddInRuntime
 
         _state = StateDisposed;
 
+        Exception first = null;
+
+        try
+        {
+            _eventLifecycle.Dispose();
+        }
+        catch (Exception ex)
+        {
+            first = first ?? ex;
+        }
+
         try
         {
             _commandLifecycle.Dispose();
         }
-        finally
+        catch (Exception ex)
+        {
+            first = first ?? ex;
+        }
+
+        try
         {
             _provider.Dispose();
         }
+        catch (Exception ex)
+        {
+            first = first ?? ex;
+        }
+
+        if (first != null)
+            throw first;
     }
 
     private void ThrowIfDisposed()

@@ -100,10 +100,11 @@ public class CadSyncAddIn : ISwAddin
             }
             catch (Exception ex)
             {
+                var appForNotification = _swApp;
                 _swApp = null;
                 _cookie = 0;
 
-                TryNotifyUser(_swApp, "Add-in failed to unload:\n" + ex.Message);
+                TryNotifyUser(appForNotification, "Add-in failed to unload:\n" + ex.Message);
                 return false;
             }
         }
