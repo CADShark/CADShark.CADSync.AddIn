@@ -119,7 +119,7 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
-    <SolidWorksReferencesDir>$(MSBuildProjectDirectory)\..\References</SolidWorksReferencesDir>
+    <SolidWorksReferencesDir>$(MSBuildProjectDirectory)\..\References\2025</SolidWorksReferencesDir>
   </PropertyGroup>
   <Target Name="ValidateSolidWorksInteropReferences" BeforeTargets="ResolveAssemblyReferences">
     <Error Condition="!Exists('$(SolidWorksReferencesDir)\SolidWorks.Interop.sldworks.dll')"
