@@ -56,6 +56,8 @@
     <Compile Include="..\Runtime\IAddInCommandDispatcher.cs" Link="Production\Runtime\IAddInCommandDispatcher.cs" />
     <Compile Include="..\Runtime\IAddInRuntime.cs" Link="Production\Runtime\IAddInRuntime.cs" />
     <Compile Include="..\Runtime\IAddInRuntimeFactory.cs" Link="Production\Runtime\IAddInRuntimeFactory.cs" />
+    <Compile Include="..\Runtime\IAddInHostFactory.cs" Link="Production\Runtime\IAddInHostFactory.cs" />
+    <Compile Include="..\Runtime\SldWorksAddInHostFactory.cs" Link="Production\Runtime\SldWorksAddInHostFactory.cs" />
     <Compile Include="..\Runtime\ICommandGroupRemover.cs" Link="Production\Runtime\ICommandGroupRemover.cs" />
     <Compile Include="..\Runtime\ICommandLifecycle.cs" Link="Production\Runtime\ICommandLifecycle.cs" />
     <Compile Include="..\Runtime\ICommandRegistrar.cs" Link="Production\Runtime\ICommandRegistrar.cs" />
@@ -76,6 +78,7 @@
     <Compile Include="CommandCallbackTests.cs" />
     <Compile Include="AddInRuntimeTests.cs" />
     <Compile Include="CommandLifecycleTests.cs" />
+    <Compile Include="CadSyncAddInFailureTests.cs" />
     <Compile Include="TestDoubles\Fakes.cs" />
   </ItemGroup>
 

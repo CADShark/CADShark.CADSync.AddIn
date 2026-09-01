@@ -73,6 +73,8 @@
     <Compile Include="Runtime\IAddInCommandDispatcher.cs" />
     <Compile Include="Runtime\IAddInRuntime.cs" />
     <Compile Include="Runtime\IAddInRuntimeFactory.cs" />
+    <Compile Include="Runtime\IAddInHostFactory.cs" />
+    <Compile Include="Runtime\SldWorksAddInHostFactory.cs" />
     <Compile Include="Runtime\ICommandGroupRemover.cs" />
     <Compile Include="Runtime\ICommandLifecycle.cs" />
     <Compile Include="Runtime\ICommandRegistrar.cs" />

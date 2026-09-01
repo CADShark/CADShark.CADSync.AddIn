@@ -70,3 +70,72 @@ internal sealed class TrackingDisposable : IDisposable
 
     public void Dispose() => DisposeCount++;
 }
+
+internal sealed class ThrowingRuntime : IAddInRuntime
+{
+    private readonly Action _onDispose;
+
+    public ThrowingRuntime(Action onDispose = null)
+    {
+        _onDispose = onDispose;
+    }
+
+    public int DisposeCount { get; private set; }
+    public int ExecuteCount { get; private set; }
+
+    public void Start()
+    {
+        throw new InvalidOperationException("start failed");
+    }
+
+    public void Execute(AddInCommand command)
+    {
+        ExecuteCount++;
+        throw new InvalidOperationException("failed execution");
+    }
+
+    public void Dispose()
+    {
+        DisposeCount++;
+        if (_onDispose != null)
+        {
+            _onDispose();
+            return;
+        }
+
+        throw new InvalidOperationException("dispose failed");
+    }
+}
+
+internal sealed class ThrowingRuntimeFactory : IAddInRuntimeFactory
+{
+    private readonly IAddInRuntime _runtime;
+
+    public ThrowingRuntimeFactory(IAddInRuntime runtime)
+    {
+        _runtime = runtime;
+    }
+
+    public IAddInRuntime Create(SolidWorks.Interop.sldworks.SldWorks app, int cookie)
+    {
+        return _runtime;
+    }
+}
+
+internal sealed class FakeHostFactory : IAddInHostFactory
+{
+    private readonly SolidWorks.Interop.sldworks.SldWorks _app;
+
+    public FakeHostFactory(SolidWorks.Interop.sldworks.SldWorks app = null)
+    {
+        _app = app;
+    }
+
+    public SolidWorks.Interop.sldworks.SldWorks Create(
+        object thisSw,
+        SolidWorks.Interop.swpublished.ISwAddin addin,
+        int cookie)
+    {
+        return _app;
+    }
+}

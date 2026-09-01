@@ -15,19 +15,21 @@ public class CadSyncAddIn : ISwAddin
     private const string Description = "Description";
 
     private readonly IAddInRuntimeFactory _runtimeFactory;
+    private readonly IAddInHostFactory _hostFactory;
 
     private SldWorks _swApp;
     private int _cookie;
     private IAddInRuntime _runtime;
 
     public CadSyncAddIn()
-        : this(new AddInRuntimeFactory())
+        : this(new AddInRuntimeFactory(), new SldWorksAddInHostFactory())
     {
     }
 
-    internal CadSyncAddIn(IAddInRuntimeFactory runtimeFactory)
+    internal CadSyncAddIn(IAddInRuntimeFactory runtimeFactory, IAddInHostFactory hostFactory)
     {
         _runtimeFactory = runtimeFactory ?? throw new ArgumentNullException(nameof(runtimeFactory));
+        _hostFactory = hostFactory ?? throw new ArgumentNullException(nameof(hostFactory));
     }
 
     public bool ConnectToSW(object thisSw, int cookie)
@@ -38,12 +40,11 @@ public class CadSyncAddIn : ISwAddin
         {
             if (_runtime != null)
             {
-                TryNotifyUser("Add-in is already connected.");
+                TryNotifyUser(_swApp, "Add-in is already connected.");
                 return false;
             }
 
-            _swApp = (SldWorks)thisSw;
-            _swApp.SetAddinCallbackInfo(0, this, cookie);
+            _swApp = _hostFactory.Create(thisSw, this, cookie);
             _cookie = cookie;
 
             candidate = _runtimeFactory.Create(_swApp, _cookie);
@@ -54,15 +55,36 @@ public class CadSyncAddIn : ISwAddin
         }
         catch (Exception ex)
         {
-            candidate?.Dispose();
+            Exception cleanupException = null;
+            try
+            {
+                candidate?.Dispose();
+            }
+            catch (Exception cleanupEx)
+            {
+                cleanupException = cleanupEx;
+            }
+
+            var appForNotification = _swApp;
             candidate = null;
             _runtime = null;
             _swApp = null;
             _cookie = 0;
 
-            TryNotifyUser("Add-in failed to load:\n" + ex.Message);
+            TryNotifyUser(appForNotification, BuildLoadFailedMessage(ex, cleanupException));
             return false;
         }
+    }
+
+    private static string BuildLoadFailedMessage(Exception original, Exception cleanup)
+    {
+        if (cleanup == null)
+            return "Add-in failed to load:\n" + original.Message;
+
+        return "Add-in failed to load:\n"
+            + original.Message
+            + "\n\nCleanup also failed:\n"
+            + cleanup.Message;
     }
 
     public bool DisconnectFromSW()
@@ -81,7 +103,7 @@ public class CadSyncAddIn : ISwAddin
                 _swApp = null;
                 _cookie = 0;
 
-                TryNotifyUser("Add-in failed to unload:\n" + ex.Message);
+                TryNotifyUser(_swApp, "Add-in failed to unload:\n" + ex.Message);
                 return false;
             }
         }
@@ -145,15 +167,15 @@ public class CadSyncAddIn : ISwAddin
         }
         catch (Exception ex)
         {
-            TryNotifyUser("CADSync command failed:\n" + ex.Message);
+            TryNotifyUser(_swApp, "CADSync command failed:\n" + ex.Message);
         }
     }
 
-    private void TryNotifyUser(string message)
+    private static void TryNotifyUser(SldWorks app, string message)
     {
         try
         {
-            _swApp?.SendMsgToUser(message);
+            app?.SendMsgToUser(message);
         }
         catch
         {

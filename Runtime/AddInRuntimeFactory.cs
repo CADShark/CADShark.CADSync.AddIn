@@ -26,7 +26,14 @@ internal class AddInRuntimeFactory : IAddInRuntimeFactory
         }
         catch
         {
-            provider?.Dispose();
+            try
+            {
+                provider?.Dispose();
+            }
+            catch
+            {
+                // Best-effort provider cleanup; the original factory failure remains primary.
+            }
             throw;
         }
     }
