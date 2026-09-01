@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>CADShark.CADSync.Tests</RootNamespace>
+    <AssemblyName>CADShark.CADSync.AddIn.Tests</AssemblyName>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.10.0" />
+    <PackageReference Include="MSTest.TestAdapter" Version="3.5.0" />
+    <PackageReference Include="MSTest.TestFramework" Version="3.5.0" />
+    <!-- Needed only to compile CADShark.CADSync.AddIn sources linked below. -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- SOLIDWORKS interop assemblies: same provisioning prerequisite as the production project. -->
+    <Reference Include="SolidWorks.Interop.sldworks">
+      <HintPath>..\..\References\SolidWorks.Interop.sldworks.dll</HintPath>
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="SolidWorks.Interop.swconst">
+      <HintPath>..\..\References\SolidWorks.Interop.swconst.dll</HintPath>
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="SolidWorks.Interop.swpublished">
+      <HintPath>..\..\References\SolidWorks.Interop.swpublished.dll</HintPath>
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Link the actual production sources (no duplication) so the tests exercise the real
+         command configuration and the real CadSyncAddIn public callback surface. -->
+    <Compile Include="..\CommandIds.cs" Link="Production\CommandIds.cs" />
+    <Compile Include="..\CommandDefinition.cs" Link="Production\CommandDefinition.cs" />
+    <Compile Include="..\CommandTabDefinition.cs" Link="Production\CommandTabDefinition.cs" />
+    <Compile Include="..\CommandGroupIcons.cs" Link="Production\CommandGroupIcons.cs" />
+    <Compile Include="..\CommandUiDefinitionFactory.cs" Link="Production\CommandUiDefinitionFactory.cs" />
+    <Compile Include="..\CommandManagerBuilder.cs" Link="Production\CommandManagerBuilder.cs" />
+    <Compile Include="..\IconPaths.cs" Link="Production\IconPaths.cs" />
+    <Compile Include="..\CADSyncAddIn.cs" Link="Production\CADSyncAddIn.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Test-only compile stubs required to link CADSyncAddIn.cs without the production
+         CADSync.UI / DI composition dependencies. They are never invoked by the tests;
+         they exist only to make the production source compilable for reflection checks
+         of the public callback method surface. -->
+    <Compile Include="Stubs\AppBootstrapper.cs" />
+    <Compile Include="Stubs\FormLauncher.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="CommandConfigurationTests.cs" />
+    <Compile Include="CommandCallbackTests.cs" />
+  </ItemGroup>
+
+</Project>

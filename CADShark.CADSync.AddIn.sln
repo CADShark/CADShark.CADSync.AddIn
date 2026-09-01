@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CADShark.Common.DBManager",
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CADShark.Common.Solidworks", "..\CADShark.Common.Solidworks\CADShark.Common.Solidworks.csproj", "{EC7F933E-5000-43BA-ACFE-7260E0EF7226}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CADShark.CADSync.AddIn.Tests", "CADShark.CADSync.AddIn.Tests\CADShark.CADSync.AddIn.Tests.csproj", "{8B738818-B4A3-4281-B5DA-3827DD0273A6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -87,6 +89,22 @@ Global
 		{EC7F933E-5000-43BA-ACFE-7260E0EF7226}.Release|x64.Build.0 = Release|Any CPU
 		{EC7F933E-5000-43BA-ACFE-7260E0EF7226}.Release|x86.ActiveCfg = Release|Any CPU
 		{EC7F933E-5000-43BA-ACFE-7260E0EF7226}.Release|x86.Build.0 = Release|Any CPU
+		{8B738818-B4A3-4281-B5DA-3827DD0273A6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8B738818-B4A3-4281-B5DA-3827DD0273A6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8B738818-B4A3-4281-B5DA-3827DD0273A6}.Debug|ARM64.ActiveCfg = Debug|Any CPU
+		{8B738818-B4A3-4281-B5DA-3827DD0273A6}.Debug|ARM64.Build.0 = Debug|Any CPU
+		{8B738818-B4A3-4281-B5DA-3827DD0273A6}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{8B738818-B4A3-4281-B5DA-3827DD0273A6}.Debug|x64.Build.0 = Debug|Any CPU
+		{8B738818-B4A3-4281-B5DA-3827DD0273A6}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{8B738818-B4A3-4281-B5DA-3827DD0273A6}.Debug|x86.Build.0 = Debug|Any CPU
+		{8B738818-B4A3-4281-B5DA-3827DD0273A6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8B738818-B4A3-4281-B5DA-3827DD0273A6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8B738818-B4A3-4281-B5DA-3827DD0273A6}.Release|ARM64.ActiveCfg = Release|Any CPU
+		{8B738818-B4A3-4281-B5DA-3827DD0273A6}.Release|ARM64.Build.0 = Release|Any CPU
+		{8B738818-B4A3-4281-B5DA-3827DD0273A6}.Release|x64.ActiveCfg = Release|Any CPU
+		{8B738818-B4A3-4281-B5DA-3827DD0273A6}.Release|x64.Build.0 = Release|Any CPU
+		{8B738818-B4A3-4281-B5DA-3827DD0273A6}.Release|x86.ActiveCfg = Release|Any CPU
+		{8B738818-B4A3-4281-B5DA-3827DD0273A6}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

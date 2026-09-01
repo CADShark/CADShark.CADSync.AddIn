@@ -57,10 +57,10 @@
     <Compile Include="CADSyncAddIn.cs" />
     <Compile Include="CommandGroupIcons.cs" />
     <Compile Include="CommandDefinition.cs" />
-    <Compile Include="CommandIconSet.cs" />
     <Compile Include="CommandIds.cs" />
     <Compile Include="CommandTabDefinition.cs" />
     <Compile Include="CommandManagerBuilder.cs" />
+    <Compile Include="CommandUiDefinitionFactory.cs" />
     <Compile Include="IconPaths.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -85,4 +85,15 @@
     </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <SolidWorksReferencesDir>$(MSBuildProjectDirectory)\..\References</SolidWorksReferencesDir>
+  </PropertyGroup>
+  <Target Name="ValidateSolidWorksInteropReferences" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(SolidWorksReferencesDir)\SolidWorks.Interop.sldworks.dll')"
+           Text="Required SOLIDWORKS interop assembly SolidWorks.Interop.sldworks.dll was not found under '$(SolidWorksReferencesDir)'. Provision the approved SOLIDWORKS SDK/interops before building CADShark.CADSync.AddIn." />
+    <Error Condition="!Exists('$(SolidWorksReferencesDir)\SolidWorks.Interop.swconst.dll')"
+           Text="Required SOLIDWORKS interop assembly SolidWorks.Interop.swconst.dll was not found under '$(SolidWorksReferencesDir)'. Provision the approved SOLIDWORKS SDK/interops before building CADShark.CADSync.AddIn." />
+    <Error Condition="!Exists('$(SolidWorksReferencesDir)\SolidWorks.Interop.swpublished.dll')"
+           Text="Required SOLIDWORKS interop assembly SolidWorks.Interop.swpublished.dll was not found under '$(SolidWorksReferencesDir)'. Provision the approved SOLIDWORKS SDK/interops before building CADShark.CADSync.AddIn." />
+  </Target>
 </Project>

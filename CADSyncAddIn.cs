@@ -1,10 +1,8 @@
 ﻿using CADShark.CADSync.Application.UI;
 using Microsoft.Extensions.DependencyInjection;
 using SolidWorks.Interop.sldworks;
-using SolidWorks.Interop.swconst;
 using SolidWorks.Interop.swpublished;
 using System;
-using System.Collections.Generic;
 using System.Runtime.InteropServices;
 
 namespace CADShark.CADSync;
@@ -38,7 +36,7 @@ public class CadSyncAddIn : ISwAddin
 
             var builder = new CommandManagerBuilder(_swApp, _cookie);
 
-            builder.Build(CreateUi());
+            builder.Build(CommandUiDefinitionFactory.Create());
 
             return true;
         }
@@ -91,162 +89,6 @@ public class CadSyncAddIn : ISwAddin
     {
         var keyPath = $@"SOFTWARE\SolidWorks\AddIns\{t.GUID:b}";
         Microsoft.Win32.Registry.LocalMachine.DeleteSubKey(keyPath, false);
-    }
-
-    private IEnumerable<CommandTabDefinition> CreateUi()
-    {
-        return
-        [
-            new CommandTabDefinition
-            {
-                UserId = CommandIds.AssemblyManager.Group,
-                Title = "Менеджер складання",
-                ToolTip = "Менеджер складання",
-                Hint = "Менеджер складання",
-                DocumentTypes ={ (int)swDocumentTypes_e.swDocASSEMBLY},
-                Icons = new CommandGroupIcons
-                {
-                    Toolbar20 = IconPaths.Get("Part.png"),
-                    Toolbar32 = IconPaths.Get("Part.png"),
-                },
-                Commands =
-                {
-                    new CommandDefinition
-                    {
-                        Name = "Дерево структури",
-                        Position = 0,
-                        HintString = "Показати дерево структури",
-                        ToolTip = "Показати дерево структури",
-                        ImageListIndex = 0,
-                        CallbackFunction = nameof(OnStructureTreeClicked),
-                        CommandId = CommandIds.AssemblyManager.StructureTree,
-                        TextDisplay = swCommandTabButtonTextDisplay_e.swCommandTabButton_TextHorizontal
-                    },
-                    new CommandDefinition
-                    {
-                        Name = "Карточка документа",
-                        Position = 1,
-                        HintString = "Карточка документа",
-                        ToolTip = "Карточка документа",
-                        ImageListIndex = 1,
-                        CallbackFunction = nameof(OnDocumentCardClicked),
-                        CommandId = CommandIds.AssemblyManager.DocumentCard,
-                        TextDisplay = swCommandTabButtonTextDisplay_e.swCommandTabButton_TextHorizontal
-                    }
-                }
-            },
-
-            new CommandTabDefinition
-            {
-                UserId = CommandIds.PartManager.Group,
-                Title = "Менеджер деталі",
-                ToolTip = "Менеджер деталі",
-                Hint = "Менеджер деталі",
-                DocumentTypes = {(int)swDocumentTypes_e.swDocPART},
-                Icons = new CommandGroupIcons
-                {
-                    Toolbar20 = IconPaths.Get("Part.png"),
-                    Toolbar32 = IconPaths.Get("Part.png"),
-                },
-                Commands =
-                {
-                    new CommandDefinition
-                    {
-                        Name = "Дерево структури",
-                        Position = 0,
-                        HintString = "Показати Дерево структури",
-                        ToolTip = "Показати Дерево структури",
-                        ImageListIndex = 0,
-                        CallbackFunction = nameof(OnStructureTreeClicked),
-                        CommandId = CommandIds.PartManager.StructureTree,
-                        TextDisplay = swCommandTabButtonTextDisplay_e.swCommandTabButton_TextHorizontal
-                    },
-                    new CommandDefinition
-                    {
-                        Name = "Карточка документа",
-                        Position = 1,
-                        HintString = "Карточка документа",
-                        ToolTip = "Карточка документа",
-                        ImageListIndex = 1,
-                        CallbackFunction = nameof(OnDocumentCardClicked),
-                        CommandId = CommandIds.PartManager.DocumentCard,
-                        TextDisplay = swCommandTabButtonTextDisplay_e.swCommandTabButton_TextHorizontal
-                    }
-                }
-            },
-
-            new CommandTabDefinition
-            {
-                UserId = CommandIds.DrawingManager.Group,
-                Title = "Оформлення",
-                ToolTip = "Оформлення",
-                Hint = "Оформлення",
-                DocumentTypes = {(int)swDocumentTypes_e.swDocDRAWING},
-                                Icons = new CommandGroupIcons
-                {
-                    Toolbar20 = IconPaths.Get("Drawing.png"),
-                    Toolbar32 = IconPaths.Get("Drawing.png"),
-                },
-                Commands =
-                {
-                    new CommandDefinition
-                    {
-                        Name = "Формат",
-                        Position = 0,
-                        HintString = "Формат",
-                        ToolTip = "Формат",
-                        ImageListIndex = 0,
-                        CallbackFunction = nameof(OnFormatClicked),
-                        CommandId = CommandIds.DrawingManager.Format,
-                        TextDisplay = swCommandTabButtonTextDisplay_e.swCommandTabButton_TextHorizontal
-                    },
-                    new CommandDefinition
-                    {
-                        Name = "Карточка документа",
-                        Position = 1,
-                        HintString = "Карточка документа",
-                        ToolTip = "Карточка документа",
-                        ImageListIndex = 1,
-                        CallbackFunction = nameof(OnDocumentCardClicked),
-                        CommandId = CommandIds.DrawingManager.DocumentCard,
-                        TextDisplay = swCommandTabButtonTextDisplay_e.swCommandTabButton_TextHorizontal
-                    },
-                    new CommandDefinition
-                    {
-                        Name = "Технічні вимоги",
-                        Position = 2,
-                        HintString = "Технічні вимоги",
-                        ToolTip = "Технічні вимоги",
-                        ImageListIndex = 2,
-                        CallbackFunction = nameof(OnRoughnessClicked),
-                        CommandId = CommandIds.DrawingManager.Roughness,
-                        TextDisplay = swCommandTabButtonTextDisplay_e.swCommandTabButton_TextHorizontal
-                    },
-                    new CommandDefinition
-                    {
-                        Name = "Шорсткість",
-                        Position = 3,
-                        HintString = "Шорсткість",
-                        ToolTip = "Шорсткість",
-                        ImageListIndex = 3,
-                        CallbackFunction = nameof(OnRoughnessClicked),
-                        CommandId = CommandIds.DrawingManager.Roughness,
-                        TextDisplay = swCommandTabButtonTextDisplay_e.swCommandTabButton_TextHorizontal
-                    },
-                    new CommandDefinition
-                    {
-                        Name = "Шорсткість невказаних",
-                        Position = 4,
-                        HintString = "Шорсткість невказаних",
-                        ToolTip = "Шорсткість невказаних",
-                        ImageListIndex = 4,
-                        CallbackFunction = nameof(OnUnspecifiedRoughnessClicked),
-                        CommandId = CommandIds.DrawingManager.UnspecifiedRoughness,
-                        TextDisplay = swCommandTabButtonTextDisplay_e.swCommandTabButton_TextHorizontal
-                    }
-                }
-            }
-        ];
     }
 
     // Callback methods
