@@ -47,6 +47,19 @@
     <Compile Include="..\CommandManagerBuilder.cs" Link="Production\CommandManagerBuilder.cs" />
     <Compile Include="..\IconPaths.cs" Link="Production\IconPaths.cs" />
     <Compile Include="..\CADSyncAddIn.cs" Link="Production\CADSyncAddIn.cs" />
+    <Compile Include="..\Runtime\AddInCommand.cs" Link="Production\Runtime\AddInCommand.cs" />
+    <Compile Include="..\Runtime\AddInRuntime.cs" Link="Production\Runtime\AddInRuntime.cs" />
+    <Compile Include="..\Runtime\AddInRuntimeFactory.cs" Link="Production\Runtime\AddInRuntimeFactory.cs" />
+    <Compile Include="..\Runtime\CommandGroupRemover.cs" Link="Production\Runtime\CommandGroupRemover.cs" />
+    <Compile Include="..\Runtime\CommandLifecycle.cs" Link="Production\Runtime\CommandLifecycle.cs" />
+    <Compile Include="..\Runtime\FormLauncherDispatcher.cs" Link="Production\Runtime\FormLauncherDispatcher.cs" />
+    <Compile Include="..\Runtime\IAddInCommandDispatcher.cs" Link="Production\Runtime\IAddInCommandDispatcher.cs" />
+    <Compile Include="..\Runtime\IAddInRuntime.cs" Link="Production\Runtime\IAddInRuntime.cs" />
+    <Compile Include="..\Runtime\IAddInRuntimeFactory.cs" Link="Production\Runtime\IAddInRuntimeFactory.cs" />
+    <Compile Include="..\Runtime\ICommandGroupRemover.cs" Link="Production\Runtime\ICommandGroupRemover.cs" />
+    <Compile Include="..\Runtime\ICommandLifecycle.cs" Link="Production\Runtime\ICommandLifecycle.cs" />
+    <Compile Include="..\Runtime\ICommandRegistrar.cs" Link="Production\Runtime\ICommandRegistrar.cs" />
+    <Compile Include="..\Runtime\CommandRegistrar.cs" Link="Production\Runtime\CommandRegistrar.cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -61,6 +74,9 @@
   <ItemGroup>
     <Compile Include="CommandConfigurationTests.cs" />
     <Compile Include="CommandCallbackTests.cs" />
+    <Compile Include="AddInRuntimeTests.cs" />
+    <Compile Include="CommandLifecycleTests.cs" />
+    <Compile Include="TestDoubles\Fakes.cs" />
   </ItemGroup>
 
 </Project>
