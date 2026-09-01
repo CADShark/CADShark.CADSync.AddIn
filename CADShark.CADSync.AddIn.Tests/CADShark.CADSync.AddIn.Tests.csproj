@@ -64,6 +64,10 @@
     <Compile Include="..\Runtime\CommandRegistrar.cs" Link="Production\Runtime\CommandRegistrar.cs" />
     <Compile Include="..\Runtime\IApplicationEventSink.cs" Link="Production\Runtime\IApplicationEventSink.cs" />
     <Compile Include="..\Runtime\IApplicationEventSubscriber.cs" Link="Production\Runtime\IApplicationEventSubscriber.cs" />
+    <Compile Include="..\Runtime\IApplicationEventBindings.cs" Link="Production\Runtime\IApplicationEventBindings.cs" />
+    <Compile Include="..\Runtime\IApplicationDocumentAccess.cs" Link="Production\Runtime\IApplicationDocumentAccess.cs" />
+    <Compile Include="..\Runtime\SolidWorksApplicationEventBindings.cs" Link="Production\Runtime\SolidWorksApplicationEventBindings.cs" />
+    <Compile Include="..\Runtime\SolidWorksApplicationDocumentAccess.cs" Link="Production\Runtime\SolidWorksApplicationDocumentAccess.cs" />
     <Compile Include="..\Runtime\IDocumentEventSink.cs" Link="Production\Runtime\IDocumentEventSink.cs" />
     <Compile Include="..\Runtime\IDocumentSubscription.cs" Link="Production\Runtime\IDocumentSubscription.cs" />
     <Compile Include="..\Runtime\IDocumentSubscriptionProvider.cs" Link="Production\Runtime\IDocumentSubscriptionProvider.cs" />
@@ -94,6 +98,7 @@
     <Compile Include="CadSyncAddInFailureTests.cs" />
     <Compile Include="SolidWorksEventLifecycleTests.cs" />
     <Compile Include="AddInRuntimeEventLifecycleTests.cs" />
+    <Compile Include="ApplicationEventSubscriberRollbackTests.cs" />
     <Compile Include="TestDoubles\Fakes.cs" />
   </ItemGroup>
 

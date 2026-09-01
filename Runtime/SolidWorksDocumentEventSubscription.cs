@@ -164,7 +164,9 @@ internal sealed class SolidWorksDocumentEventSubscription : IDocumentSubscriptio
 
     private int OnFileSaveNotify(string fileName)
     {
-        _sink.OnDocumentSaved(fileName);
+        // FileSaveNotify is the pre-save notification. The canonical Saved
+        // signal is emitted only from FileSavePostNotify to avoid duplicate
+        // normalized signals for a single physical save (A3-REVIEW-004).
         return 0;
     }
 

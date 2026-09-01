@@ -81,6 +81,10 @@
     <Compile Include="Runtime\CommandRegistrar.cs" />
     <Compile Include="Runtime\IApplicationEventSink.cs" />
     <Compile Include="Runtime\IApplicationEventSubscriber.cs" />
+    <Compile Include="Runtime\IApplicationEventBindings.cs" />
+    <Compile Include="Runtime\IApplicationDocumentAccess.cs" />
+    <Compile Include="Runtime\SolidWorksApplicationEventBindings.cs" />
+    <Compile Include="Runtime\SolidWorksApplicationDocumentAccess.cs" />
     <Compile Include="Runtime\IDocumentEventSink.cs" />
     <Compile Include="Runtime\IDocumentSubscription.cs" />
     <Compile Include="Runtime\IDocumentSubscriptionProvider.cs" />

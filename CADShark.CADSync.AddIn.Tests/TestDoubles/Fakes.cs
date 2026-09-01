@@ -254,3 +254,115 @@ internal sealed class RecordingEventSink : ISolidWorksDocumentEventSink
         Events.Add(documentEvent);
     }
 }
+
+internal sealed class FakeApplicationDocumentAccess : IApplicationDocumentAccess
+{
+    public Func<object> ActiveDocumentProvider { get; set; }
+    public Func<string, object> OpenDocumentProvider { get; set; }
+
+    public object GetActiveDocument()
+    {
+        return ActiveDocumentProvider?.Invoke();
+    }
+
+    public object GetOpenDocument(string fileName)
+    {
+        return OpenDocumentProvider?.Invoke(fileName);
+    }
+}
+
+/// <summary>
+/// Fake over the narrow application event binding seam. It records every
+/// attach/detach operation and can be programmed to throw per event so the
+/// production subscriber algorithm is tested against individual bindings.
+/// </summary>
+internal sealed class FakeApplicationEventBindings : IApplicationEventBindings
+{
+    public Func<string, bool> ShouldThrowOnAttach { get; set; }
+    public Func<string, bool> ShouldThrowOnDetach { get; set; }
+
+    public FakeApplicationEventBindings(
+        Func<string, bool> shouldThrowOnAttach = null,
+        Func<string, bool> shouldThrowOnDetach = null)
+    {
+        ShouldThrowOnAttach = shouldThrowOnAttach;
+        ShouldThrowOnDetach = shouldThrowOnDetach;
+    }
+
+    public List<string> Log { get; } = new List<string>();
+    public List<string> Attached { get; } = new List<string>();
+    public List<string> Detached { get; } = new List<string>();
+    public HashSet<string> CurrentlyAttached { get; } = new HashSet<string>();
+
+    public int ActiveDocAttachCount { get; private set; }
+    public int ActiveDocDetachCount { get; private set; }
+    public int FileNewAttachCount { get; private set; }
+    public int FileNewDetachCount { get; private set; }
+    public int DocumentLoadAttachCount { get; private set; }
+    public int DocumentLoadDetachCount { get; private set; }
+    public int FileCloseAttachCount { get; private set; }
+    public int FileCloseDetachCount { get; private set; }
+
+    private void Record(string operation, string name, Action core)
+    {
+        Log.Add(name + ":" + operation);
+        if (operation == "attach" && ShouldThrowOnAttach?.Invoke(name) == true)
+            throw new InvalidOperationException(name + " attach failed");
+        if (operation == "detach" && ShouldThrowOnDetach?.Invoke(name) == true)
+            throw new InvalidOperationException(name + " detach failed");
+
+        core();
+        if (operation == "attach")
+            CurrentlyAttached.Add(name);
+        else
+            CurrentlyAttached.Remove(name);
+    }
+
+    public void AttachActiveDocChange(SolidWorks.Interop.sldworks.DSldWorksEvents_ActiveDocChangeNotifyEventHandler handler)
+    {
+        ActiveDocAttachCount++;
+        Record("attach", "ActiveDocChange", () => Attached.Add("ActiveDocChange"));
+    }
+
+    public void DetachActiveDocChange(SolidWorks.Interop.sldworks.DSldWorksEvents_ActiveDocChangeNotifyEventHandler handler)
+    {
+        ActiveDocDetachCount++;
+        Record("detach", "ActiveDocChange", () => Detached.Add("ActiveDocChange"));
+    }
+
+    public void AttachFileNew(SolidWorks.Interop.sldworks.DSldWorksEvents_FileNewNotify2EventHandler handler)
+    {
+        FileNewAttachCount++;
+        Record("attach", "FileNew", () => Attached.Add("FileNew"));
+    }
+
+    public void DetachFileNew(SolidWorks.Interop.sldworks.DSldWorksEvents_FileNewNotify2EventHandler handler)
+    {
+        FileNewDetachCount++;
+        Record("detach", "FileNew", () => Detached.Add("FileNew"));
+    }
+
+    public void AttachDocumentLoad(SolidWorks.Interop.sldworks.DSldWorksEvents_DocumentLoadNotify2EventHandler handler)
+    {
+        DocumentLoadAttachCount++;
+        Record("attach", "DocumentLoad", () => Attached.Add("DocumentLoad"));
+    }
+
+    public void DetachDocumentLoad(SolidWorks.Interop.sldworks.DSldWorksEvents_DocumentLoadNotify2EventHandler handler)
+    {
+        DocumentLoadDetachCount++;
+        Record("detach", "DocumentLoad", () => Detached.Add("DocumentLoad"));
+    }
+
+    public void AttachFileClose(SolidWorks.Interop.sldworks.DSldWorksEvents_FileCloseNotifyEventHandler handler)
+    {
+        FileCloseAttachCount++;
+        Record("attach", "FileClose", () => Attached.Add("FileClose"));
+    }
+
+    public void DetachFileClose(SolidWorks.Interop.sldworks.DSldWorksEvents_FileCloseNotifyEventHandler handler)
+    {
+        FileCloseDetachCount++;
+        Record("detach", "FileClose", () => Detached.Add("FileClose"));
+    }
+}

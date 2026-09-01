@@ -23,7 +23,9 @@ internal class AddInRuntimeFactory : IAddInRuntimeFactory
             var dispatcher = new FormLauncherDispatcher(launcher);
 
             var eventLifecycle = new SolidWorksEventLifecycle(
-                new SolidWorksApplicationEventSubscriber(app),
+                new SolidWorksApplicationEventSubscriber(
+                    new SolidWorksApplicationDocumentAccess(app),
+                    new SolidWorksApplicationEventBindings(app)),
                 new SolidWorksDocumentSubscriptionProvider(),
                 signalSink: null);
 
