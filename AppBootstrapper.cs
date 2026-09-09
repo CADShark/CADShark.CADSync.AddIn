@@ -7,6 +7,7 @@ using CADShark.CADSync.Application.UI;
 using CADShark.CADSync.Domain;
 using CADShark.CADSync.Domain.Interfaces;
 using CADShark.CADSync.Infrastructure;
+using CADShark.CADSync.Infrastructure.OpenManage;
 using CADShark.CADSync.Stamp;
 using CADShark.CADSync.UI;
 using Microsoft.Extensions.DependencyInjection;
@@ -56,6 +57,11 @@ public static class AppBootstrapper
         services.AddSingleton<ICadDrawingReferenceReader>(provider => provider.GetRequiredService<SolidWorksCadDrawingService>());
         services.AddSingleton<ICadDrawingSheetService>(provider => provider.GetRequiredService<SolidWorksCadDrawingService>());
         services.AddSingleton<ICadConfigurationService>(provider => provider.GetRequiredService<SolidWorksCadConfigurationService>());
+
+        // OpenManage publication is fail-closed until the supported OpenManage.Client
+        // transport (including file streaming) is wired. Legacy AddObjects/OpenVaultApi
+        // is intentionally not registered or restored.
+        services.AddSingleton<IStructurePublicationTransport, UnavailableStructurePublicationTransport>();
 
         services.AddSingleton<IFormFactory, FormFactory>();
         services.AddSingleton<ISetParamFormFactory, SetParamFormFactory>();
