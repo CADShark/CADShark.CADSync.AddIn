@@ -20,19 +20,36 @@ public static class AppBootstrapper
     {
         var services = new ServiceCollection();
 
-        // Infrastructure
+        // Legacy SOLIDWORKS compatibility facade. Keep existing consumers on this
+        // registration while the CAD application ports move to focused adapters.
         services.AddSingleton<SolidWorksApplication>(_ => new SolidWorksApplication(swApp));
         services.AddSingleton<ISolidWorksApp>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<ISolidWorksDocumentContext>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<IStructureTreeProvider>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<INodePropertyWriter>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<IPreviewImageProvider>(provider => provider.GetRequiredService<SolidWorksApplication>());
-        services.AddSingleton<ICadPropertyAccessor>(provider => provider.GetRequiredService<SolidWorksApplication>());
-        services.AddSingleton<ICadDocumentContext>(provider => provider.GetRequiredService<SolidWorksApplication>());
-        services.AddSingleton<ICadDocumentEditor>(provider => provider.GetRequiredService<SolidWorksApplication>());
-        services.AddSingleton<ICadMassPropertyReader>(provider => provider.GetRequiredService<SolidWorksApplication>());
-        services.AddSingleton<ICadDrawingReferenceReader>(provider => provider.GetRequiredService<SolidWorksApplication>());
-        services.AddSingleton<ICadDrawingSheetService>(provider => provider.GetRequiredService<SolidWorksApplication>());
+
+        // Focused CAD adapters. All live-document ports share one registry so a
+        // handle created by one adapter can be resolved by every other adapter.
+        services.AddSingleton<SolidWorksCadDocumentRegistry>();
+        services.AddSingleton(provider => new SolidWorksCadDocumentContext(
+            swApp,
+            provider.GetRequiredService<SolidWorksCadDocumentRegistry>()));
+        services.AddSingleton(provider => new SolidWorksCadDocumentEditor(
+            provider.GetRequiredService<SolidWorksCadDocumentRegistry>()));
+        services.AddSingleton(provider => new SolidWorksCadPropertyAccessor(
+            provider.GetRequiredService<SolidWorksCadDocumentRegistry>()));
+        services.AddSingleton(provider => new SolidWorksCadMassPropertyReader(
+            provider.GetRequiredService<SolidWorksCadDocumentRegistry>()));
+        services.AddSingleton(provider => new SolidWorksCadDrawingService(
+            provider.GetRequiredService<SolidWorksCadDocumentRegistry>()));
+
+        services.AddSingleton<ICadDocumentContext>(provider => provider.GetRequiredService<SolidWorksCadDocumentContext>());
+        services.AddSingleton<ICadDocumentEditor>(provider => provider.GetRequiredService<SolidWorksCadDocumentEditor>());
+        services.AddSingleton<ICadPropertyAccessor>(provider => provider.GetRequiredService<SolidWorksCadPropertyAccessor>());
+        services.AddSingleton<ICadMassPropertyReader>(provider => provider.GetRequiredService<SolidWorksCadMassPropertyReader>());
+        services.AddSingleton<ICadDrawingReferenceReader>(provider => provider.GetRequiredService<SolidWorksCadDrawingService>());
+        services.AddSingleton<ICadDrawingSheetService>(provider => provider.GetRequiredService<SolidWorksCadDrawingService>());
 
         services.AddSingleton<IFormFactory, FormFactory>();
         services.AddSingleton<ISetParamFormFactory, SetParamFormFactory>();
