@@ -29,6 +29,8 @@ public static class AppBootstrapper
         services.AddSingleton<IPreviewImageProvider>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<ICadPropertyAccessor>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<ICadDocumentContext>(provider => provider.GetRequiredService<SolidWorksApplication>());
+        services.AddSingleton<ICadDocumentEditor>(provider => provider.GetRequiredService<SolidWorksApplication>());
+        services.AddSingleton<ICadMassPropertyReader>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<ICadDrawingReferenceReader>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<ICadDrawingSheetService>(provider => provider.GetRequiredService<SolidWorksApplication>());
 
