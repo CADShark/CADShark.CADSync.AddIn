@@ -37,6 +37,8 @@ public static class AppBootstrapper
             provider.GetRequiredService<SolidWorksCadDocumentRegistry>()));
         services.AddSingleton<SolidWorksCadDocumentEditor>(provider => new SolidWorksCadDocumentEditor(
             provider.GetRequiredService<SolidWorksCadDocumentRegistry>()));
+        services.AddSingleton<SolidWorksCadDocumentLifecycleService>(provider => new SolidWorksCadDocumentLifecycleService(
+            provider.GetRequiredService<SolidWorksCadDocumentRegistry>()));
         services.AddSingleton<SolidWorksCadPropertyAccessor>(provider => new SolidWorksCadPropertyAccessor(
             provider.GetRequiredService<SolidWorksCadDocumentRegistry>()));
         services.AddSingleton<SolidWorksCadMassPropertyReader>(provider => new SolidWorksCadMassPropertyReader(
@@ -48,6 +50,7 @@ public static class AppBootstrapper
 
         services.AddSingleton<ICadDocumentContext>(provider => provider.GetRequiredService<SolidWorksCadDocumentContext>());
         services.AddSingleton<ICadDocumentEditor>(provider => provider.GetRequiredService<SolidWorksCadDocumentEditor>());
+        services.AddSingleton<ICadDocumentLifecycleService>(provider => provider.GetRequiredService<SolidWorksCadDocumentLifecycleService>());
         services.AddSingleton<ICadPropertyAccessor>(provider => provider.GetRequiredService<SolidWorksCadPropertyAccessor>());
         services.AddSingleton<ICadMassPropertyReader>(provider => provider.GetRequiredService<SolidWorksCadMassPropertyReader>());
         services.AddSingleton<ICadDrawingReferenceReader>(provider => provider.GetRequiredService<SolidWorksCadDrawingService>());
