@@ -32,16 +32,16 @@ public static class AppBootstrapper
         // Focused CAD adapters. All live-document ports share one registry so a
         // handle created by one adapter can be resolved by every other adapter.
         services.AddSingleton<SolidWorksCadDocumentRegistry>();
-        services.AddSingleton(provider => new SolidWorksCadDocumentContext(
+        services.AddSingleton<SolidWorksCadDocumentContext>(provider => new SolidWorksCadDocumentContext(
             swApp,
             provider.GetRequiredService<SolidWorksCadDocumentRegistry>()));
-        services.AddSingleton(provider => new SolidWorksCadDocumentEditor(
+        services.AddSingleton<SolidWorksCadDocumentEditor>(provider => new SolidWorksCadDocumentEditor(
             provider.GetRequiredService<SolidWorksCadDocumentRegistry>()));
-        services.AddSingleton(provider => new SolidWorksCadPropertyAccessor(
+        services.AddSingleton<SolidWorksCadPropertyAccessor>(provider => new SolidWorksCadPropertyAccessor(
             provider.GetRequiredService<SolidWorksCadDocumentRegistry>()));
-        services.AddSingleton(provider => new SolidWorksCadMassPropertyReader(
+        services.AddSingleton<SolidWorksCadMassPropertyReader>(provider => new SolidWorksCadMassPropertyReader(
             provider.GetRequiredService<SolidWorksCadDocumentRegistry>()));
-        services.AddSingleton(provider => new SolidWorksCadDrawingService(
+        services.AddSingleton<SolidWorksCadDrawingService>(provider => new SolidWorksCadDrawingService(
             provider.GetRequiredService<SolidWorksCadDocumentRegistry>()));
 
         services.AddSingleton<ICadDocumentContext>(provider => provider.GetRequiredService<SolidWorksCadDocumentContext>());
