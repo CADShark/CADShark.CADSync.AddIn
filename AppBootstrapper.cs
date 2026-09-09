@@ -36,9 +36,11 @@ public static class AppBootstrapper
         services.AddSingleton<ISolidWorksApp>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<ISolidWorksDocumentContext>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<IStructureTreeProvider>(provider => provider.GetRequiredService<SolidWorksApplication>());
-        services.AddSingleton<SolidWorksCadStructureReader>(_ => new SolidWorksCadStructureReader(swApp));
+        services.AddSingleton<SolidWorksCadStructureReader>(provider => new SolidWorksCadStructureReader(swApp,
+            provider.GetRequiredService<SolidWorksCadDocumentRegistry>()));
         services.AddSingleton<ICadStructureReader>(provider => provider.GetRequiredService<SolidWorksCadStructureReader>());
         services.AddSingleton<ICadStructureTreeProvider, CadStructureTreeProvider>();
+        services.AddSingleton<ICadStructurePropertyService, CadStructurePropertyService>();
         services.AddSingleton<INodePropertyWriter>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<IPreviewImageProvider>(provider => provider.GetRequiredService<SolidWorksApplication>());
 
