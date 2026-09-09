@@ -4,7 +4,6 @@ using CADShark.CADSync.Application.Configuration;
 using CADShark.CADSync.Application.DocumentProperties;
 using CADShark.CADSync.Application.StructureTree;
 using CADShark.CADSync.Application.Templates;
-using CADShark.CADSync.Application.UI;
 using CADShark.CADSync.Domain;
 using CADShark.CADSync.Domain.Interfaces;
 using CADShark.CADSync.Infrastructure;
@@ -79,7 +78,7 @@ public static class AppBootstrapper
         // is intentionally not registered or restored.
         services.AddSingleton<IStructurePublicationTransport, UnavailableStructurePublicationTransport>();
 
-        services.AddSingleton<IFormFactory, FormFactory>();
+        services.AddSingleton<FormFactory>();
         services.AddSingleton<ISetParamFormFactory, SetParamFormFactory>();
         services.AddSingleton<ILinkToMaterialFormFactory, LinkToMaterialFormFactory>();
         services.AddSingleton<FormLauncher>();
