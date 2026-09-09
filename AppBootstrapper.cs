@@ -1,4 +1,5 @@
 ﻿using CADShark.CADSync.Application.Attributes;
+using CADShark.CADSync.Application.Cad;
 using CADShark.CADSync.Application.DocumentProperties;
 using CADShark.CADSync.Application.StructureTree;
 using CADShark.CADSync.Application.Templates;
@@ -26,6 +27,7 @@ public static class AppBootstrapper
         services.AddSingleton<IStructureTreeProvider>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<INodePropertyWriter>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<IPreviewImageProvider>(provider => provider.GetRequiredService<SolidWorksApplication>());
+        services.AddSingleton<ICadPropertyAccessor>(provider => provider.GetRequiredService<SolidWorksApplication>());
 
         services.AddSingleton<IFormFactory, FormFactory>();
         services.AddSingleton<ISetParamFormFactory, SetParamFormFactory>();
