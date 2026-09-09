@@ -2,6 +2,7 @@ using CADShark.CADSync.Application.Attributes;
 using CADShark.CADSync.Application.Cad;
 using CADShark.CADSync.Application.Configuration;
 using CADShark.CADSync.Application.DocumentProperties;
+using CADShark.CADSync.Application.Diagnostics;
 using CADShark.CADSync.Application.StructureTree;
 using CADShark.CADSync.Application.Templates;
 using CADShark.CADSync.Domain;
@@ -43,6 +44,7 @@ public static class AppBootstrapper
         services.AddSingleton<ICadStructureReader>(provider => provider.GetRequiredService<SolidWorksCadStructureReader>());
         services.AddSingleton<ICadStructureTreeProvider, CadStructureTreeProvider>();
         services.AddSingleton<ICadStructurePropertyService, CadStructurePropertyService>();
+        services.AddSingleton<IApplicationDiagnostics, DebugApplicationDiagnostics>();
         services.AddSingleton<IPreviewImageProvider>(provider => provider.GetRequiredService<SolidWorksApplication>());
 
         // Focused CAD adapters. All live-document ports share one registry so a
