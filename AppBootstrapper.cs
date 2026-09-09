@@ -1,6 +1,5 @@
 using CADShark.CADSync.Application.Attributes;
 using CADShark.CADSync.Application.Cad;
-using CADShark.CADSync.Application.Cad;
 using CADShark.CADSync.Application.Configuration;
 using CADShark.CADSync.Application.DocumentProperties;
 using CADShark.CADSync.Application.StructureTree;
@@ -39,6 +38,7 @@ public static class AppBootstrapper
         services.AddSingleton<IStructureTreeProvider>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<SolidWorksCadStructureReader>(_ => new SolidWorksCadStructureReader(swApp));
         services.AddSingleton<ICadStructureReader>(provider => provider.GetRequiredService<SolidWorksCadStructureReader>());
+        services.AddSingleton<ICadStructureTreeProvider, CadStructureTreeProvider>();
         services.AddSingleton<INodePropertyWriter>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<IPreviewImageProvider>(provider => provider.GetRequiredService<SolidWorksApplication>());
 
