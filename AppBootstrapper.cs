@@ -1,5 +1,6 @@
 using CADShark.CADSync.Application.Attributes;
 using CADShark.CADSync.Application.Cad;
+using CADShark.CADSync.Application.Cad;
 using CADShark.CADSync.Application.Configuration;
 using CADShark.CADSync.Application.DocumentProperties;
 using CADShark.CADSync.Application.StructureTree;
@@ -8,6 +9,7 @@ using CADShark.CADSync.Application.UI;
 using CADShark.CADSync.Domain;
 using CADShark.CADSync.Domain.Interfaces;
 using CADShark.CADSync.Infrastructure;
+using CADShark.CADSync.Infrastructure.Cad;
 using CADShark.CADSync.Infrastructure.OpenManage;
 using CADShark.CADSync.Stamp;
 using CADShark.CADSync.UI;
@@ -35,7 +37,8 @@ public static class AppBootstrapper
         services.AddSingleton<ISolidWorksApp>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<ISolidWorksDocumentContext>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<IStructureTreeProvider>(provider => provider.GetRequiredService<SolidWorksApplication>());
-        services.AddSingleton<ICadStructureReader>(provider => provider.GetRequiredService<SolidWorksApplication>());
+        services.AddSingleton<SolidWorksCadStructureReader>(_ => new SolidWorksCadStructureReader(swApp));
+        services.AddSingleton<ICadStructureReader>(provider => provider.GetRequiredService<SolidWorksCadStructureReader>());
         services.AddSingleton<INodePropertyWriter>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<IPreviewImageProvider>(provider => provider.GetRequiredService<SolidWorksApplication>());
 
