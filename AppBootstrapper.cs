@@ -29,12 +29,16 @@ public static class AppBootstrapper
         services.AddSingleton(new CadSyncStorageOptions(
             @"D:\OpenManage\items.json",
             @"D:\OpenManage\stamp.json"));
+        services.AddSingleton(new DrawingTemplateOptions(
+            @"D:\OpenManage\Шаблони",
+            @"D:\OpenManage\Основні написи"));
 
         // Legacy SOLIDWORKS compatibility facade. Keep existing consumers on this
         // registration while the CAD application ports move to focused adapters.
-        services.AddSingleton<SolidWorksApplication>(_ => new SolidWorksApplication(swApp));
+        services.AddSingleton<SolidWorksApplication>(provider => new SolidWorksApplication(
+            swApp,
+            provider.GetRequiredService<DrawingTemplateOptions>()));
         services.AddSingleton<ISolidWorksApp>(provider => provider.GetRequiredService<SolidWorksApplication>());
-        services.AddSingleton<ISolidWorksDocumentContext>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<SolidWorksCadStructureReader>(provider => new SolidWorksCadStructureReader(swApp,
             provider.GetRequiredService<SolidWorksCadDocumentRegistry>()));
         services.AddSingleton<ICadStructureReader>(provider => provider.GetRequiredService<SolidWorksCadStructureReader>());
