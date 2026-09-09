@@ -43,6 +43,8 @@ public static class AppBootstrapper
             provider.GetRequiredService<SolidWorksCadDocumentRegistry>()));
         services.AddSingleton<SolidWorksCadDrawingService>(provider => new SolidWorksCadDrawingService(
             provider.GetRequiredService<SolidWorksCadDocumentRegistry>()));
+        services.AddSingleton<SolidWorksCadConfigurationService>(provider => new SolidWorksCadConfigurationService(
+            provider.GetRequiredService<SolidWorksCadDocumentRegistry>()));
 
         services.AddSingleton<ICadDocumentContext>(provider => provider.GetRequiredService<SolidWorksCadDocumentContext>());
         services.AddSingleton<ICadDocumentEditor>(provider => provider.GetRequiredService<SolidWorksCadDocumentEditor>());
@@ -50,6 +52,7 @@ public static class AppBootstrapper
         services.AddSingleton<ICadMassPropertyReader>(provider => provider.GetRequiredService<SolidWorksCadMassPropertyReader>());
         services.AddSingleton<ICadDrawingReferenceReader>(provider => provider.GetRequiredService<SolidWorksCadDrawingService>());
         services.AddSingleton<ICadDrawingSheetService>(provider => provider.GetRequiredService<SolidWorksCadDrawingService>());
+        services.AddSingleton<ICadConfigurationService>(provider => provider.GetRequiredService<SolidWorksCadConfigurationService>());
 
         services.AddSingleton<IFormFactory, FormFactory>();
         services.AddSingleton<ISetParamFormFactory, SetParamFormFactory>();
