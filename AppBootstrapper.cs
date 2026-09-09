@@ -29,6 +29,7 @@ public static class AppBootstrapper
         services.AddSingleton<IPreviewImageProvider>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<ICadPropertyAccessor>(provider => provider.GetRequiredService<SolidWorksApplication>());
         services.AddSingleton<ICadDocumentContext>(provider => provider.GetRequiredService<SolidWorksApplication>());
+        services.AddSingleton<ICadDrawingReferenceReader>(provider => provider.GetRequiredService<SolidWorksApplication>());
 
         services.AddSingleton<IFormFactory, FormFactory>();
         services.AddSingleton<ISetParamFormFactory, SetParamFormFactory>();
