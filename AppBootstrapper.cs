@@ -1,5 +1,6 @@
-﻿using CADShark.CADSync.Application.Attributes;
+using CADShark.CADSync.Application.Attributes;
 using CADShark.CADSync.Application.Cad;
+using CADShark.CADSync.Application.Configuration;
 using CADShark.CADSync.Application.DocumentProperties;
 using CADShark.CADSync.Application.StructureTree;
 using CADShark.CADSync.Application.Templates;
@@ -20,6 +21,13 @@ public static class AppBootstrapper
     public static ServiceProvider Build(SldWorks swApp)
     {
         var services = new ServiceCollection();
+
+        // Deployment-specific filesystem locations belong to the composition root.
+        // These values preserve the current installation layout while consumers depend
+        // only on CadSyncStorageOptions rather than hard-coded absolute paths.
+        services.AddSingleton(new CadSyncStorageOptions(
+            @"D:\OpenManage\items.json",
+            @"D:\OpenManage\stamp.json"));
 
         // Legacy SOLIDWORKS compatibility facade. Keep existing consumers on this
         // registration while the CAD application ports move to focused adapters.
