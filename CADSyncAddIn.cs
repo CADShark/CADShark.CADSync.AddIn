@@ -1,4 +1,4 @@
-﻿using CADShark.CADSync.Application.UI;
+using CADShark.CADSync.UI;
 using Microsoft.Extensions.DependencyInjection;
 using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;
