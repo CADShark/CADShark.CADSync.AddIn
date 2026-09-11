@@ -56,7 +56,8 @@ public static class AppBootstrapper
         services.AddSingleton<SolidWorksCadDocumentEditor>(provider => new SolidWorksCadDocumentEditor(
             provider.GetRequiredService<SolidWorksCadDocumentRegistry>()));
         services.AddSingleton<SolidWorksCadDocumentLifecycleService>(provider => new SolidWorksCadDocumentLifecycleService(
-            provider.GetRequiredService<SolidWorksCadDocumentRegistry>()));
+            provider.GetRequiredService<SolidWorksCadDocumentRegistry>(),
+            provider.GetRequiredService<ICadLifecycleDiagnostics>()));
         services.AddSingleton<SolidWorksCadPropertyAccessor>(provider => new SolidWorksCadPropertyAccessor(
             provider.GetRequiredService<SolidWorksCadDocumentRegistry>()));
         services.AddSingleton<SolidWorksCadMassPropertyReader>(provider => new SolidWorksCadMassPropertyReader(
