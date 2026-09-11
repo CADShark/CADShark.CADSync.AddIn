@@ -33,15 +33,23 @@ public class CadSyncAddIn : ISwAddin
     {
         try
         {
+#if CADSYNC_ADDIN_SMOKE
             SmokeFileLogger.Info($"ConnectToSW entered | cookie={cookie} | type={thisSw?.GetType().FullName}");
+#endif
             _swApp = (SldWorks)thisSw;
+#if CADSYNC_ADDIN_SMOKE
             SmokeFileLogger.Info("ConnectToSW cast to SldWorks success");
+#endif
             _swApp.SetAddinCallbackInfo(0, this, cookie);
+#if CADSYNC_ADDIN_SMOKE
             SmokeFileLogger.Info("SetAddinCallbackInfo success");
+#endif
             _cookie = cookie;
             _cmdMgr = _swApp.GetCommandManager(_cookie);
 #if CADSYNC_ADDIN_SMOKE
+#if CADSYNC_ADDIN_SMOKE
             SmokeFileLogger.Info("GetCommandManager success | CADSYNC_ADDIN_SMOKE active | AppBootstrapper skipped");
+#endif
 #else
             _provider = AppBootstrapper.Build(_swApp);
             _formLauncher = _provider.GetRequiredService<FormLauncher>();
@@ -50,13 +58,17 @@ public class CadSyncAddIn : ISwAddin
             var builder = new CommandManagerBuilder(_swApp, _cookie);
 
             builder.Build(CreateUi());
+#if CADSYNC_ADDIN_SMOKE
             SmokeFileLogger.Info("ConnectToSW success");
+#endif
 
             return true;
         }
         catch (Exception ex)
         {
+#if CADSYNC_ADDIN_SMOKE
             SmokeFileLogger.Error("ConnectToSW failed", ex);
+#endif
             _swApp?.SendMsgToUser("Add-in failed to load:\n" + ex.Message);
             return false;
         }
@@ -66,7 +78,9 @@ public class CadSyncAddIn : ISwAddin
     {
         try
         {
+#if CADSYNC_ADDIN_SMOKE
             SmokeFileLogger.Info("DisconnectFromSW entered");
+#endif
             if (_cmdMgr != null)
                 foreach (var commandGroupId in CommandIds.CommandGroupIds)
                     _cmdMgr.RemoveCommandGroup2(commandGroupId, true);
@@ -81,13 +95,17 @@ public class CadSyncAddIn : ISwAddin
 
             GC.Collect();
             GC.WaitForPendingFinalizers();
+#if CADSYNC_ADDIN_SMOKE
             SmokeFileLogger.Info("DisconnectFromSW success");
+#endif
 
             return true;
         }
         catch (Exception ex)
         {
+#if CADSYNC_ADDIN_SMOKE
             SmokeFileLogger.Error("DisconnectFromSW failed", ex);
+#endif
             _swApp?.SendMsgToUser("Add-in failed to unload:\n" + ex.Message);
             return false;
         }
@@ -102,7 +120,9 @@ public class CadSyncAddIn : ISwAddin
         rk.SetValue(null, 1);
         rk.SetValue("Title", Title);
         rk.SetValue("Description", Description);
+#if CADSYNC_ADDIN_SMOKE
         SmokeFileLogger.Info($"ComRegister success | GUID={t.GUID:b} | key={keyPath}");
+#endif
     }
 
     [ComUnregisterFunction]
@@ -110,7 +130,9 @@ public class CadSyncAddIn : ISwAddin
     {
         var keyPath = $@"SOFTWARE\SolidWorks\AddIns\{t.GUID:b}";
         Microsoft.Win32.Registry.LocalMachine.DeleteSubKey(keyPath, false);
+#if CADSYNC_ADDIN_SMOKE
         SmokeFileLogger.Info($"ComUnregister success | GUID={t.GUID:b} | key={keyPath}");
+#endif
     }
 
     private IEnumerable<CommandTabDefinition> CreateUi()

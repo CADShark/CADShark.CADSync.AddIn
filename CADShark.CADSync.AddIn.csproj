@@ -75,7 +75,7 @@
     <Compile Include="CommandTabDefinition.cs" />
     <Compile Include="CommandManagerBuilder.cs" />
     <Compile Include="IconPaths.cs" />
-    <Compile Include="SmokeFileLogger.cs" />
+    <Compile Include="SmokeFileLogger.cs" Condition=" '$(Configuration)' == 'SolidWorksSmoke' " />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup Condition=" '$(Configuration)' != 'SolidWorksSmoke' ">
