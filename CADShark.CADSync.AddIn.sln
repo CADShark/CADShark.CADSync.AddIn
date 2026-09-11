@@ -19,6 +19,7 @@ Global
 		Release|ARM64 = Release|ARM64
 		Release|x64 = Release|x64
 		Release|x86 = Release|x86
+		SolidWorksSmoke|Any CPU = SolidWorksSmoke|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{C39D35F6-4506-40CF-8680-AC5AA306021D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
@@ -37,6 +38,12 @@ Global
 		{C39D35F6-4506-40CF-8680-AC5AA306021D}.Release|x64.Build.0 = Release|Any CPU
 		{C39D35F6-4506-40CF-8680-AC5AA306021D}.Release|x86.ActiveCfg = Release|Any CPU
 		{C39D35F6-4506-40CF-8680-AC5AA306021D}.Release|x86.Build.0 = Release|Any CPU
+		{C39D35F6-4506-40CF-8680-AC5AA306021D}.SolidWorksSmoke|Any CPU.ActiveCfg = SolidWorksSmoke|Any CPU
+		{C39D35F6-4506-40CF-8680-AC5AA306021D}.SolidWorksSmoke|Any CPU.Build.0 = SolidWorksSmoke|Any CPU
+		{415784F1-1267-46E8-B359-0746E0B38484}.SolidWorksSmoke|Any CPU.ActiveCfg = Debug|Any CPU
+		{415784F1-1267-46E8-B359-0746E0B38484}.SolidWorksSmoke|Any CPU.Build.0 = Debug|Any CPU
+		{EC7F933E-5000-43BA-ACFE-7260E0EF7226}.SolidWorksSmoke|Any CPU.ActiveCfg = Debug|Any CPU
+		{EC7F933E-5000-43BA-ACFE-7260E0EF7226}.SolidWorksSmoke|Any CPU.Build.0 = Debug|Any CPU
 		{415784F1-1267-46E8-B359-0746E0B38484}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{415784F1-1267-46E8-B359-0746E0B38484}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{415784F1-1267-46E8-B359-0746E0B38484}.Debug|ARM64.ActiveCfg = Debug|Any CPU

@@ -34,6 +34,15 @@
     <PlatformTarget>AnyCPU</PlatformTarget>
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'SolidWorksSmoke|AnyCPU' ">
+    <OutputPath>bin\SolidWorksSmoke\</OutputPath>
+    <DefineConstants>TRACE;CADSYNC_ADDIN_SMOKE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <RunAnalyzers>false</RunAnalyzers>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="SolidWorks.Interop.sldworks">
       <HintPath>..\References\SolidWorks.Interop.sldworks.dll</HintPath>
@@ -57,7 +66,7 @@
     <Reference Include="Microsoft.CSharp" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="AppBootstrapper.cs" />
+    <Compile Include="AppBootstrapper.cs" Condition=" '$(Configuration)' != 'SolidWorksSmoke' " />
     <Compile Include="CADSyncAddIn.cs" />
     <Compile Include="CommandGroupIcons.cs" />
     <Compile Include="CommandDefinition.cs" />
@@ -66,14 +75,15 @@
     <Compile Include="CommandTabDefinition.cs" />
     <Compile Include="CommandManagerBuilder.cs" />
     <Compile Include="IconPaths.cs" />
+    <Compile Include="SmokeFileLogger.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
-  <ItemGroup>
+  <ItemGroup Condition=" '$(Configuration)' != 'SolidWorksSmoke' ">
     <PackageReference Include="Microsoft.Extensions.DependencyInjection">
       <Version>10.0.8</Version>
     </PackageReference>
   </ItemGroup>
-  <ItemGroup>
+  <ItemGroup Condition=" '$(Configuration)' != 'SolidWorksSmoke' ">
     <ProjectReference Include="..\CADShark.CADSync.UI\CADShark.CADSync.UI.csproj">
       <Project>{415784f1-1267-46e8-b359-0746e0b38484}</Project>
       <Name>CADShark.CADSync.UI</Name>
@@ -88,5 +98,16 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
+  <Target Name="RemoveNonSolidWorksSmokeRuntimeDependencies" AfterTargets="ResolveReferences" Condition=" '$(Configuration)' == 'SolidWorksSmoke' ">
+    <ItemGroup>
+      <ReferencePath Remove="@(ReferencePath)" Condition=" '%(ReferencePath.Filename)' != 'SolidWorks.Interop.sldworks' and '%(ReferencePath.Filename)' != 'SolidWorks.Interop.swcommands' and '%(ReferencePath.Filename)' != 'SolidWorks.Interop.swconst' and '%(ReferencePath.Filename)' != 'SolidWorks.Interop.swpublished' and '%(ReferencePath.Filename)' != 'mscorlib' and '%(ReferencePath.Filename)' != 'System' and '%(ReferencePath.Filename)' != 'System.Core' and '%(ReferencePath.Filename)' != 'System.Windows.Forms' and '%(ReferencePath.Filename)' != 'Microsoft.CSharp'" />
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)" Condition=" '%(ReferenceCopyLocalPaths.Filename)' != 'SolidWorks.Interop.sldworks' and '%(ReferenceCopyLocalPaths.Filename)' != 'SolidWorks.Interop.swcommands' and '%(ReferenceCopyLocalPaths.Filename)' != 'SolidWorks.Interop.swconst' and '%(ReferenceCopyLocalPaths.Filename)' != 'SolidWorks.Interop.swpublished'" />
+    </ItemGroup>
+  </Target>
+  <Target Name="DisableSmokeAnalyzers" BeforeTargets="CoreCompile" Condition=" '$(Configuration)' == 'SolidWorksSmoke' ">
+    <ItemGroup>
+      <Analyzer Remove="@(Analyzer)" />
+    </ItemGroup>
+  </Target>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
