@@ -261,7 +261,7 @@ public class CadSyncAddIn : ISwAddin
                         ToolTip = "Технічні вимоги",
                         ImageListIndex = 2,
                         CallbackFunction = nameof(OnRoughnessClicked),
-                        CommandId = CommandIds.DrawingManager.Roughness,
+                        CommandId = CommandIds.DrawingManager.TechnicalRequirements,
                         TextDisplay = swCommandTabButtonTextDisplay_e.swCommandTabButton_TextHorizontal
                     },
                     new CommandDefinition
