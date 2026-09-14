@@ -1,5 +1,6 @@
 #if !CADSYNC_ADDIN_SMOKE
 using CADShark.CADSync.UI;
+using CADShark.CADSync.Application.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
 #endif
 using SolidWorks.Interop.sldworks;
@@ -27,6 +28,7 @@ public class CadSyncAddIn : ISwAddin
 #if !CADSYNC_ADDIN_SMOKE
     private ServiceProvider _provider;
     private FormLauncher _formLauncher;
+    private ICadSyncDiagnostics _diagnostics;
 #endif
 
     public bool ConnectToSW(object thisSw, int cookie)
@@ -53,6 +55,7 @@ public class CadSyncAddIn : ISwAddin
 #else
             _provider = AppBootstrapper.Build(_swApp);
             _formLauncher = _provider.GetRequiredService<FormLauncher>();
+            _diagnostics = _provider.GetRequiredService<ICadSyncDiagnostics>();
 #endif
 
             var builder = new CommandManagerBuilder(_swApp, _cookie);
@@ -89,6 +92,7 @@ public class CadSyncAddIn : ISwAddin
             _provider?.Dispose();
             _provider = null;
             _formLauncher = null;
+            _diagnostics = null;
 #endif
             _cmdMgr = null;
             _swApp = null;
@@ -306,7 +310,18 @@ public class CadSyncAddIn : ISwAddin
 #if CADSYNC_ADDIN_SMOKE
         SmokeFileLogger.Warn("OnDocumentCardClicked ignored in smoke mode");
 #else
-        ExecuteCommand(() => _formLauncher.ShowDocProp());
+        try
+        {
+            _diagnostics?.Info("DocumentCard.Callback.Enter", DescribeActiveDocument());
+            _diagnostics?.Info("DocumentCard.Callback.BeforeLauncher", "FormLauncher.ShowDocProp");
+            _formLauncher.ShowDocProp();
+            _diagnostics?.Info("DocumentCard.Callback.AfterLauncher", "FormLauncher.ShowDocProp returned");
+        }
+        catch (Exception ex)
+        {
+            _diagnostics?.Error("DocumentCard.Callback.Error", DescribeActiveDocument(), ex);
+            _swApp?.SendMsgToUser("CADSync command failed:\n" + ex.Message);
+        }
 #endif
     }
 
@@ -354,4 +369,23 @@ public class CadSyncAddIn : ISwAddin
         }
 #endif
     }
+
+#if !CADSYNC_ADDIN_SMOKE
+    private string DescribeActiveDocument()
+    {
+        try
+        {
+            var document = (ModelDoc2)_swApp?.ActiveDoc;
+            if (document == null)
+                return "swApp=" + (_swApp == null ? "<null>" : "available") + " activeDocument=<null>";
+
+            var configuration = document.ConfigurationManager?.ActiveConfiguration?.Name ?? "<null>";
+            return $"swApp=available type={document.GetType()} title={document.GetTitle() ?? "<null>"} path={document.GetPathName() ?? "<null>"} configuration={configuration}";
+        }
+        catch (Exception ex)
+        {
+            return $"activeDocumentContextError={ex.GetType().FullName}: {ex.Message}";
+        }
+    }
+#endif
 }

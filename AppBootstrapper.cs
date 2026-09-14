@@ -45,6 +45,7 @@ public static class AppBootstrapper
         services.AddSingleton<ICadStructureTreeProvider, CadStructureTreeProvider>();
         services.AddSingleton<ICadStructurePropertyService, CadStructurePropertyService>();
         services.AddSingleton<ICadLifecycleDiagnostics, DebugCadLifecycleDiagnostics>();
+        services.AddSingleton<ICadSyncDiagnostics, CadSyncFileDiagnostics>();
         services.AddSingleton<IPreviewImageProvider>(provider => provider.GetRequiredService<SolidWorksApplication>());
 
         // Focused CAD adapters. All live-document ports share one registry so a
