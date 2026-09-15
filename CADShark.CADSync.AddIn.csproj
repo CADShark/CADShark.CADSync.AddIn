@@ -91,8 +91,7 @@
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
-    <Content Include="..\CADShark.CADSync.UI\stamp.json">
-      <Link>config\stamp.json</Link>
+    <Content Include="config\stamp.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Icons\Drawing.png">

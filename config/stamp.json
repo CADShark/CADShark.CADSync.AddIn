@@ -1,0 +1,23 @@
+{
+  "Mass": {
+    "Units": {
+      "г": {
+        "Factor": 1000,
+        "Precisions": [0, 1, 2]
+      },
+      "кг": {
+        "Factor": 1,
+        "Precisions": [0, 1, 2, 3]
+      },
+      "т": {
+        "Factor": 0.001,
+        "Precisions": [0, 1, 2, 3]
+      }
+    },
+    "Defaults": [
+      { "MaxKg": 0.001, "Unit": "г", "Precision": 1 },
+      { "MaxKg": 1000, "Unit": "кг", "Precision": 2 },
+      { "MaxKg": 1000000, "Unit": "т", "Precision": 3 }
+    ]
+  }
+}
