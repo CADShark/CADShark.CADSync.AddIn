@@ -14,6 +14,8 @@ using CADShark.CADSync.Stamp;
 using CADShark.CADSync.UI;
 using Microsoft.Extensions.DependencyInjection;
 using SolidWorks.Interop.sldworks;
+using System;
+using System.IO;
 
 namespace CADShark.CADSync;
 
@@ -26,9 +28,14 @@ public static class AppBootstrapper
         // Deployment-specific filesystem locations belong to the composition root.
         // These values preserve the current installation layout while consumers depend
         // only on CadSyncStorageOptions rather than hard-coded absolute paths.
+        var addInDirectory = Path.GetDirectoryName(typeof(AppBootstrapper).Assembly.Location);
+        if (string.IsNullOrWhiteSpace(addInDirectory))
+            throw new InvalidOperationException("Unable to resolve the CADSync AddIn deployment directory.");
+
+        var stampConfigPath = Path.Combine(addInDirectory, "config", "stamp.json");
         services.AddSingleton(new CadSyncStorageOptions(
             @"D:\OpenManage\items.json",
-            @"D:\OpenManage\stamp.json"));
+            stampConfigPath));
         services.AddSingleton(new DrawingTemplateOptions(
             @"D:\OpenManage\Шаблони",
             @"D:\OpenManage\Основні написи"));
@@ -108,6 +115,10 @@ public static class AppBootstrapper
         services.AddTransient<FormUnspecifiedRoughness>();
         services.AddTransient<StructureTreeForm>();
 
-        return services.BuildServiceProvider();
+        var provider = services.BuildServiceProvider();
+        provider.GetRequiredService<ICadSyncDiagnostics>().Info(
+            "StampConfig.Path",
+            $"StampConfig.Path={stampConfigPath}; StampConfig.Exists={File.Exists(stampConfigPath)}");
+        return provider;
     }
 }
