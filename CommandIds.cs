@@ -30,5 +30,6 @@ public static class CommandIds
         public const int DocumentCard = 130102;
         public const int Roughness = 130103;
         public const int UnspecifiedRoughness = 130104;
+        public const int TechnicalRequirements = 130105;
     }
 }

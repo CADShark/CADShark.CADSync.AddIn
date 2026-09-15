@@ -1,7 +1,7 @@
 ﻿using SolidWorks.Interop.sldworks;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows.Forms;
 
 namespace CADShark.CADSync;
 
@@ -9,21 +9,37 @@ public class CommandManagerBuilder(ISldWorks app, int addId)
 {
     public void Build(IEnumerable<CommandTabDefinition> tabs)
     {
+#if CADSYNC_ADDIN_SMOKE
+        SmokeFileLogger.Info($"CommandManagerBuilder.Build start | tabCount={tabs?.Count() ?? 0}");
+#endif
         var cmdMgr = app.GetCommandManager(addId);
 
         foreach (var tabDef in tabs)
         foreach (var docType in tabDef.DocumentTypes)
             CreateTab(cmdMgr, tabDef, docType);
+#if CADSYNC_ADDIN_SMOKE
+        SmokeFileLogger.Info("CommandManagerBuilder.Build completed");
+#endif
     }
 
     private void CreateTab(ICommandManager cmdMgr, CommandTabDefinition tabDef, int docType)
     {
         var existingTab = cmdMgr.GetCommandTab(docType, tabDef.Title);
+#if CADSYNC_ADDIN_SMOKE
+        SmokeFileLogger.Info($"CreateTab | docType={docType} | title={tabDef.Title} | existing={(existingTab != null)}");
+#endif
 
         if (existingTab != null)
             cmdMgr.RemoveCommandTab(existingTab);
 
         var tab = cmdMgr.AddCommandTab(docType, tabDef.Title);
+        if (tab == null)
+        {
+#if CADSYNC_ADDIN_SMOKE
+            SmokeFileLogger.Error($"AddCommandTab returned null | title={tabDef.Title}", null);
+            throw new InvalidOperationException($"SOLIDWORKS AddCommandTab failed for '{tabDef.Title}'.");
+#endif
+        }
 
         var box = tab.AddCommandTabBox();
 
@@ -51,6 +67,15 @@ public class CommandManagerBuilder(ISldWorks app, int addId)
             groupDef.Position,
             groupDef.IgnorePrevious,
             ref errors);
+#if CADSYNC_ADDIN_SMOKE
+        SmokeFileLogger.Info($"CreateGroup | id={groupDef.UserId} | title={groupDef.Title} | errors={errors} | null={(group == null)}");
+#endif
+        if (group == null)
+        {
+#if CADSYNC_ADDIN_SMOKE
+            throw new InvalidOperationException($"SOLIDWORKS CreateCommandGroup2 failed for '{groupDef.Title}' (id {groupDef.UserId}, errors {errors}).");
+#endif
+        }
 
         // Bitmap strips
         group.IconList = new[]
@@ -79,6 +104,9 @@ public class CommandManagerBuilder(ISldWorks app, int addId)
                 cmd.EnableMethod,
                 cmd.CommandId,
                 cmd.MenuTbOption);
+#if CADSYNC_ADDIN_SMOKE
+            SmokeFileLogger.Info($"AddCommandItem2 | name={cmd.Name} | callback={cmd.CallbackFunction} | commandId={cmd.CommandId} | index={commandIndex}");
+#endif
 
             commandIndexes.Add(commandIndex);
         }
@@ -87,6 +115,9 @@ public class CommandManagerBuilder(ISldWorks app, int addId)
         group.HasMenu = true;
 
         group.Activate();
+#if CADSYNC_ADDIN_SMOKE
+        SmokeFileLogger.Info($"Activate | groupId={groupDef.UserId}");
+#endif
 
         return commandIndexes
             .Select(index => group.CommandID[index])
