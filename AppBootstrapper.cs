@@ -105,6 +105,7 @@ public static class AppBootstrapper
         services.AddSingleton<IMaterialService, SolidWorksMaterialService>();
         services.AddSingleton<IMassOptionsFormatter, MassOptionsFormatter>();
         services.AddSingleton<IMassDefaultSelector, MassDefaultSelector>();
+        services.AddSingleton<IMassUnitAvailabilityPolicy, MassUnitAvailabilityPolicy>();
         services.AddTransient<DocPropDrawingService>();
 
         // Application
