@@ -95,6 +95,7 @@ public static class AppBootstrapper
         services.AddTransient<IActiveConfigurationService, ActiveConfigurationService>();
         services.AddTransient<IStructureTreePublisher, OpenManageStructureTreePublisher>();
         services.AddTransient<DocPropService>();
+        services.AddTransient<IMaterialService, SolidWorksMaterialService>();
         services.AddTransient<DocPropDrawingService>();
 
         // Application
